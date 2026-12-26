@@ -1,47 +1,164 @@
 ---
-import solutionData from "../../data/solutions.json";
-import ProductCard from "../../components/product/ProductCard.astro";
 import Container from "../../components/ui/Container.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProducts } from "../../lib/products";
-import { copy } from "../../lib/copy";
-import { makePageTitle } from "../../lib/seo";
-const solutions = solutionData as Array<{title: string; description: string}>;
+import { siteConfig } from "../../../site.config";
+
 const products = await getPublishedProducts();
-const categories = [...new Set(products.map(({data}) => data.category).filter(Boolean))];
+const title = "China Sourcing Categories | Furniture, Hardware & Supplies";
+const description = "Explore XTDX Global's China sourcing categories: furniture hardware, facility maintenance supplies, hospitality supplies, appliances and custom sourcing.";
+const quoteSubject = encodeURIComponent("Purchasing list for XTDX Global");
+
+const quoteSteps = [
+  {
+    title: "Confirm the requirement",
+    body: "We review the item list and identify missing details that would change the price, sample requirement or lead time.",
+  },
+  {
+    title: "Match suppliers",
+    body: "We identify suppliers whose range, process and capacity fit the specification, then screen them for suitability.",
+  },
+  {
+    title: "Compare like-for-like",
+    body: "We request quotations against the same brief and note assumptions, exclusions and specification differences.",
+  },
+  {
+    title: "Follow the approved order",
+    body: "Where the project continues, we coordinate samples, production checkpoints, inspection and consolidation as agreed.",
+  },
+];
 ---
-<BaseLayout title={makePageTitle(copy.products)} description={copy.products}>
-  <Container class="forge-catalog">
-    <div class="forge-section-heading">
-      <h1 class="forge-title">{copy.products}</h1>
-      <a href="#contact" class="forge-text-link">{copy.contact}</a>
-    </div>
-    {categories.length > 0 && (
-      <div class="forge-filters" role="group" aria-label={copy.category}>
-        <button type="button" data-category-filter="" aria-pressed="true">{copy.all}</button>
-        {categories.map(category => <button type="button" data-category-filter={category} aria-pressed="false">{category}</button>)}
+
+<BaseLayout title={title} description={description}>
+  <section class="products-hero">
+    <img
+      class="products-hero-image"
+      src="/media/company/lobby-12934594.jpg"
+      alt="Illustrative photograph of a contemporary hotel lounge with furniture and natural light"
+      width="1800"
+      height="1202"
+      fetchpriority="high"
+    />
+    <div class="products-hero-overlay" aria-hidden="true"></div>
+    <Container class="products-hero-inner">
+      <nav class="products-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Products</span>
+      </nav>
+      <p class="home-kicker products-hero-kicker">Sourcing scope</p>
+      <h1 class="products-hero-title">Sourcing across the categories that keep projects moving.</h1>
+      <p class="products-hero-lead">Four core categories, plus custom sourcing for requirements outside the list.</p>
+    </Container>
+    <p class="products-hero-caption">Illustrative image</p>
+  </section>
+
+  <section class="products-intro">
+    <Container class="products-intro-grid">
+      <div>
+        <p class="home-kicker">How we source</p>
+        <h2>Four core categories. One clear brief.</h2>
       </div>
-    )}
-    <p class="forge-result" aria-live="polite"><span data-product-count>{products.length}</span> {copy.result}</p>
-    <div class="forge-product-grid">
-      {products.map(product => <div data-product-item data-category={product.data.category}><ProductCard product={product} /></div>)}
-    </div>
-    {solutions.length > 0 && <section class="forge-solutions">
-      <h2 class="forge-heading">{copy.solutions}</h2>
-      <div class="forge-solution-grid">{solutions.map(solution => <article><h3>{solution.title}</h3><p>{solution.description}</p></article>)}</div>
-    </section>}
-  </Container>
+      <p>
+        We do not publish a fixed catalogue or a list of prices. A purchasing requirement is reviewed against its
+        specification, quantity, destination and follow-up needs, then matched to suppliers that can respond to that brief.
+      </p>
+    </Container>
+  </section>
+
+  <section class="products-scope" aria-labelledby="sourcing-categories">
+    <Container>
+      <div class="products-section-heading">
+        <div>
+          <p class="home-kicker">Categories</p>
+          <h2 id="sourcing-categories">Source by purchasing need.</h2>
+        </div>
+        <a class="home-text-link" href="#products-contact">Send your list</a>
+      </div>
+
+      <nav class="products-category-nav" aria-label="Sourcing categories">
+        {products.map(({ data }, index) => (
+          <a href={`#${data.slug}`}><span>{String(index + 1).padStart(2, "0")}</span>{data.title}</a>
+        ))}
+      </nav>
+
+      <div class="products-scope-list">
+        {products.map(({ data }, index) => {
+          const detailHref = siteConfig.sampleDetailSlug === data.slug ? `/products/${data.slug}/` : undefined;
+          const label = index < 4 ? "Core focus" : "Outside the core list";
+          return (
+            <article id={data.slug} class:list={["products-scope-card", detailHref && "products-scope-card-featured"]}>
+              <p class="products-scope-index">{String(index + 1).padStart(2, "0")}</p>
+              <div class="products-scope-overview">
+                <p class="products-scope-label">{label}</p>
+                <h2>{detailHref ? <a href={detailHref}>{data.title}</a> : data.title}</h2>
+                <p class="products-scope-summary">{data.summary}</p>
+                {detailHref && (
+                  <a class="products-scope-link" href={detailHref}>
+                    Explore {data.title}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+              <div class="products-scope-specs">
+                {data.specifications.map(({ label: specLabel, value }) => (
+                  <section>
+                    <h3>{specLabel}</h3>
+                    <ul>
+                      {value.split(";").map((item) => <li>{item.trim()}</li>)}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </Container>
+  </section>
+
+  <section class="products-quote-process" aria-labelledby="how-we-quote">
+    <Container>
+      <div class="products-section-heading">
+        <div>
+          <p class="home-kicker">How we quote</p>
+          <h2 id="how-we-quote">A useful quotation starts with a comparable brief.</h2>
+        </div>
+      </div>
+      <ol class="products-steps">
+        {quoteSteps.map((step, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="products-quote-note">
+        Scope and fees are agreed before work begins. We do not publish fixed prices or promise a particular saving
+        before the brief and supplier responses are reviewed.
+      </p>
+    </Container>
+  </section>
+
+  <section id="products-contact" class="home-contact-band products-contact-band">
+    <Container class="home-contact-inner">
+      <div class="home-contact-lead">
+        <p class="home-kicker home-kicker-light">Start with the list</p>
+        <h2>Send us your purchasing list.</h2>
+        <p class="home-contact-copy">
+          Share a product photo, drawing, model number or complete list. We will review the details and reply with
+          practical questions and a clear next step.
+        </p>
+      </div>
+      <div class="home-contact-details">
+        <div class="home-contact-actions">
+          <a class="home-button home-button-light" href={`mailto:ling.zhao@xtdxglobal.com?subject=${quoteSubject}`}>Send us your purchasing list</a>
+          <a class="home-button home-button-outline" href="/#sourcing-scope">Back to sourcing scope</a>
+        </div>
+        <p class="home-contact-email">Or email <a href="mailto:ling.zhao@xtdxglobal.com">ling.zhao@xtdxglobal.com</a></p>
+        <p class="home-contact-meta">Based in Shenzhen, China · GMT+8</p>
+      </div>
+    </Container>
+  </section>
 </BaseLayout>
-<script>
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
-  const items = [...document.querySelectorAll<HTMLElement>("[data-product-item]")];
-  const count = document.querySelector("[data-product-count]");
-  function selectCategory(category: string) {
-    if (!buttons.some(button => button.dataset.categoryFilter === category)) return;
-    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.categoryFilter === category)));
-    items.forEach(item => { item.hidden = Boolean(category) && item.dataset.category !== category; });
-    if (count) count.textContent = String(items.filter(item => !item.hidden).length);
-  }
-  buttons.forEach(button => button.addEventListener("click", () => selectCategory(button.dataset.categoryFilter ?? "")));
-  selectCategory(new URLSearchParams(location.search).get("category") ?? "");
-</script>

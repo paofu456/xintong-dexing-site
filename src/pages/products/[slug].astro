@@ -1,9 +1,5 @@
 ---
-import { copy } from "../../lib/copy";
 import { render, type CollectionEntry } from "astro:content";
-import ProductGallery from "../../components/product/ProductGallery.astro";
-import ProductSpecs from "../../components/product/ProductSpecs.astro";
-import Button from "../../components/ui/Button.astro";
 import Container from "../../components/ui/Container.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProducts } from "../../lib/products";
@@ -14,31 +10,84 @@ export async function getStaticPaths() {
     .filter(({ data }) => !siteConfig.sampleDetailSlug || data.slug === siteConfig.sampleDetailSlug)
     .map((product) => ({ params: { slug: product.data.slug }, props: { product } }));
 }
+
 interface Props {
   product: CollectionEntry<"products">;
 }
+
 const { product } = Astro.props;
 const { data } = product;
 const { Content } = await render(product);
-const contact = siteConfig.sampleDetailSlug ? "#contact" : "/contact/";
+const quoteSubject = encodeURIComponent(`Purchasing list: ${data.title}`);
 ---
-<BaseLayout title={data.seo.title} description={data.seo.description} image={data.images[0]?.src}>
-  <Container class="forge-detail">
-    <a href="/products/" class="forge-text-link">{copy.back}</a>
-    <section class:list={["forge-detail-top", data.images.length > 0 && "forge-detail-with-image"]}>
-      <div class="forge-detail-title">
-        <h1 class="forge-title">{data.title}</h1>
-        <p class="forge-intro">{data.summary}</p>
-        {data.models.length > 0 && <p class="forge-detail-models">{data.models.join(" / ")}</p>}
-        <ProductSpecs specifications={data.specifications} title={data.models.length > 1 ? copy.series : copy.specs} />
-        <Button href={contact}>{copy.inquiry}</Button>
+
+<BaseLayout title={data.seo.title} description={data.seo.description}>
+  <Container class="product-detail">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/products/">Products</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{data.title}</span>
+    </nav>
+
+    <section class="product-detail-hero">
+      <div class="product-detail-aside">
+        <p class="home-kicker">Core focus · {String(data.order).padStart(2, "0")}</p>
+        <p class="product-detail-aside-note">Sourcing scope</p>
       </div>
-      {data.images.length > 0 && <ProductGallery images={data.images} />}
+      <div class="product-detail-intro">
+        <h1>{data.title}</h1>
+        <p>{data.summary}</p>
+        <div class="product-detail-actions">
+          <a class="product-detail-button" href="#contact">Discuss your requirements</a>
+          <a class="product-detail-link" href="/products/">View all sourcing categories</a>
+        </div>
+      </div>
     </section>
-    {product.body?.trim() && (
-      <section class="forge-detail-information">
-        <article class="prose-site"><Content /></article>
-      </section>
-    )}
+
+    <section class="product-detail-body">
+      <aside class="product-detail-spec-card" aria-labelledby="brief-checklist">
+        <p class="home-kicker">Useful details</p>
+        <h2 id="brief-checklist">Details that make quotes comparable.</h2>
+        {data.specifications.map(({ label, value }, index) => (
+          <div class="product-detail-spec-group">
+            <h3>{index === 0 ? "Typical items" : label}</h3>
+            <ul>
+              {value.split(";").map((item) => <li>{item.trim()}</li>)}
+            </ul>
+          </div>
+        ))}
+        <a class="product-detail-email" href={`mailto:ling.zhao@xtdxglobal.com?subject=${quoteSubject}`}>
+          Email this brief
+          <span aria-hidden="true">→</span>
+        </a>
+      </aside>
+
+      <article class="product-detail-prose prose-site">
+        <Content />
+      </article>
+    </section>
   </Container>
+
+  <section class="home-contact-band products-contact-band">
+    <Container class="home-contact-inner">
+      <div class="home-contact-lead">
+        <p class="home-kicker home-kicker-light">Send the specification</p>
+        <h2>Start with what is already known.</h2>
+        <p class="home-contact-copy">
+          A photo, drawing, model number or partial list is enough to begin. We will confirm what is clear and ask only
+          for the details needed before a meaningful quotation.
+        </p>
+      </div>
+      <div class="home-contact-details">
+        <div class="home-contact-actions">
+          <a class="home-button home-button-light" href={`mailto:ling.zhao@xtdxglobal.com?subject=${quoteSubject}`}>Send us your purchasing list</a>
+          <a class="home-button home-button-outline" href="/products/">Back to categories</a>
+        </div>
+        <p class="home-contact-email">Or email <a href="mailto:ling.zhao@xtdxglobal.com">ling.zhao@xtdxglobal.com</a></p>
+        <p class="home-contact-meta">Based in Shenzhen, China · GMT+8</p>
+      </div>
+    </Container>
+  </section>
 </BaseLayout>
