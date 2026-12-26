@@ -1,0 +1,31 @@
+---
+import { buyers, markets } from "../../data/site";
+import Container from "../ui/Container.astro";
+---
+
+<section class="home-buyers" aria-labelledby="home-buyers-title">
+  <Container>
+    <div class="home-section-heading">
+      <div>
+        <p class="home-kicker">Who we work with</p>
+        <h2 id="home-buyers-title" class="home-section-title">Built for buyers who carry the whole list.</h2>
+      </div>
+    </div>
+    <p class="home-section-intro">We work best with businesses that buy regularly, compare suppliers and need someone on the ground to keep several categories moving at once.</p>
+    <div class="buyer-grid">
+      <div>
+        <p class="home-kicker">Typical buyers</p>
+        <ul class="buyer-list">
+          {buyers.map((buyer) => <li>{buyer}</li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="home-kicker">Markets</p>
+        <ul class="market-grid">
+          {markets.map((market) => <li>{market}</li>)}
+        </ul>
+        <p class="home-scope-note">Based in Shenzhen (GMT+8). Working languages: English and Mandarin.</p>
+      </div>
+    </div>
+  </Container>
+</section>

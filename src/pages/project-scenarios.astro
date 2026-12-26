@@ -1,0 +1,201 @@
+---
+import CtaBand from "../components/CtaBand.astro";
+import PageHero from "../components/PageHero.astro";
+import Container from "../components/ui/Container.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { absoluteUrl } from "../lib/schema";
+
+const title = "China Sourcing Project Scenarios | XTDX Global";
+const description = "Illustrative sourcing scenarios for hospitality, commercial interiors, facility management and custom products — showing how XTDX structures the work.";
+
+const scenarios = [
+  {
+    id: "hospitality",
+    label: "Illustrative scenario 01",
+    title: "Hospitality refurbishment and operating supplies",
+    situation:
+      "An illustrative regional hotel operator is refurbishing guestrooms and public areas while restocking operating supplies. The list covers furniture, bathroom hardware, linen, guestroom appliances and public-area fittings.",
+    challenge:
+      "The categories sit with different suppliers, the specifications are at different stages of approval, and the property team needs a clear view of what is confirmed, what is sampled and what is still open.",
+    structure: [
+      "Separate FF&E items from operating supplies and group them by supplier type.",
+      "Confirm the fixed specifications, quantities, destination and delivery sequence.",
+      "Request like-for-like quotations and record exclusions or specification differences.",
+      "Coordinate samples and finish approvals, keeping revisions tied to the approved item.",
+      "Follow production checkpoints, inspect before shipment where agreed and consolidate collection with the nominated forwarder.",
+    ],
+    inputs: [
+      "Room or area schedule",
+      "Product photos, drawings or model numbers",
+      "Material and finish references",
+      "Quantities and target delivery dates",
+      "Packing and labelling requirements",
+    ],
+    links: [
+      { label: "Hospitality sourcing", href: "/industries/hospitality/" },
+      { label: "Start a similar inquiry", href: "/request-a-quote/" },
+    ],
+  },
+  {
+    id: "commercial-interiors",
+    label: "Illustrative scenario 02",
+    title: "Commercial fit-out hardware package",
+    situation:
+      "An illustrative fit-out contractor needs handles, hinges, drawer slides, bathroom hardware and door fittings across several finish schedules, with sample approvals before production.",
+    challenge:
+      "The hardware schedule has to stay consistent with the drawings, the finish references and the installation details. A substitution that looks similar on a screen may not match the approved sample or the door and drawer configuration.",
+    structure: [
+      "Convert the hardware schedule into a quotation brief with item, finish, dimension and quantity.",
+      "Confirm which suppliers can meet the exact specification and which are proposing alternatives.",
+      "Compare quotations on the same basis and identify where a difference is genuine cost rather than a changed item.",
+      "Coordinate samples and finish approvals, recording substitutions before production.",
+      "Follow agreed production checkpoints, inspect against the approved specification and consolidate collection.",
+    ],
+    inputs: [
+      "Hardware schedule or item list",
+      "Drawings and finish references",
+      "Dimensions, loading or performance requirements",
+      "Sample or model references",
+      "Quantities by item and finish",
+    ],
+    links: [
+      { label: "Commercial interiors sourcing", href: "/industries/commercial-interiors/" },
+      { label: "Start a similar inquiry", href: "/request-a-quote/" },
+    ],
+  },
+  {
+    id: "facility-management",
+    label: "Illustrative scenario 03",
+    title: "Facility maintenance replenishment",
+    situation:
+      "An illustrative property operator or distributor needs cleaning equipment and spare parts, parking fixtures, maintenance tools and pumps from several suppliers.",
+    challenge:
+      "Facility items often have to match existing equipment or site conditions. Repeat orders can drift if the approved model, voltage, connection size or packing standard is not recorded consistently.",
+    structure: [
+      "Build a baseline specification for each item, including model, dimensions, compatibility and quantity.",
+      "Identify suppliers that can provide the exact item or an approved equivalent.",
+      "Confirm compatibility questions before requesting a final quotation.",
+      "Follow the order against the agreed baseline and check packing and documentation.",
+      "Consolidate where practical and keep the approved record for the next replenishment.",
+    ],
+    inputs: [
+      "Model numbers, photos or manual pages",
+      "Dimensions, voltage, flow or connection requirements",
+      "Quantity and expected repeat frequency",
+      "Compatibility constraints",
+      "Destination and packing requirements",
+    ],
+    links: [
+      { label: "Facility management sourcing", href: "/industries/facility-management/" },
+      { label: "Start a similar inquiry", href: "/request-a-quote/" },
+    ],
+  },
+  {
+    id: "custom-sourcing",
+    label: "Illustrative scenario 04",
+    title: "Custom item from a drawing or sample",
+    situation:
+      "An illustrative buyer has a reference photo, technical drawing, model number or existing sample for an item outside the standard catalogue.",
+    challenge:
+      "A photograph can start a conversation, but it rarely defines dimensions, materials, finish, construction or minimum quantities well enough to compare quotations.",
+    structure: [
+      "Review the reference and separate fixed requirements from preferences.",
+      "Clarify the details a supplier needs before quoting.",
+      "Identify suppliers that can respond to the custom requirement.",
+      "Compare feasibility, tooling, minimum quantities and sample requirements.",
+      "Coordinate samples and revisions before production is approved.",
+    ],
+    inputs: [
+      "Photos, drawings or a physical sample reference",
+      "Dimensions and material requirements",
+      "Finish, colour or performance requirements",
+      "Quantity and target price context, if available",
+      "Destination and packaging requirements",
+    ],
+    links: [
+      { label: "Custom sourcing", href: "/products/#custom-sourcing" },
+      { label: "Start a similar inquiry", href: "/request-a-quote/" },
+    ],
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "China sourcing project scenarios",
+    description,
+    url: absoluteUrl("/project-scenarios/"),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: scenarios.map((scenario, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: scenario.title,
+        url: absoluteUrl(`/project-scenarios/#${scenario.id}`),
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Project Scenarios" }]}
+    kicker="Project scenarios"
+    title="How sourcing projects take shape."
+    lead="Every buying list has its own constraints. These scenarios show how we structure the work when a project spans several categories or suppliers."
+    body="These scenarios illustrate how we structure typical sourcing projects. They are not completed client case studies. We publish client case studies only with permission and verified details."
+    variant="warm"
+    aside={{
+      title: "On this page",
+      links: scenarios.map((scenario) => ({ label: scenario.title, href: `#${scenario.id}` })),
+    }}
+    actions={[{ label: "Discuss a similar requirement", href: "/request-a-quote/" }]}
+  />
+
+  <section class="site-section" aria-label="Illustrative sourcing scenarios">
+    <Container>
+      {scenarios.map((scenario) => (
+        <article id={scenario.id} class="scenario-block">
+          <div class="scenario-block-head">
+            <div>
+              <p class="page-kicker">{scenario.label}</p>
+              <h2>{scenario.title}</h2>
+            </div>
+          </div>
+          <div class="scenario-block-grid">
+            <div>
+              <h3>The situation</h3>
+              <p>{scenario.situation}</p>
+              <h3 style="margin-top: 1.5rem;">The buying challenge</h3>
+              <p>{scenario.challenge}</p>
+              <h3 style="margin-top: 1.5rem;">Useful inputs</h3>
+              <ul class="check-list">
+                {scenario.inputs.map((input) => <li>{input}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3>How XTDX would structure the work</h3>
+              <ol class="check-list" style="list-style: decimal; padding-left: 1.2rem;">
+                {scenario.structure.map((step) => <li>{step}</li>)}
+              </ol>
+              <div class="scenario-block-links">
+                {scenario.links.map((link) => <a class="text-link" href={link.href}>{link.label}</a>)}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Have a similar requirement?"
+    title="Have a requirement that looks like one of these?"
+    body="Send the details you already have. We will help identify the missing information and the right next step."
+    primaryLabel="Discuss a similar requirement"
+    secondaryLabel="Explore our services"
+    secondaryHref="/services/"
+  />
+</BaseLayout>

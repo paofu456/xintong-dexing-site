@@ -1,12 +1,11 @@
 ---
 import { getPublishedProducts } from "../../lib/products";
-import { siteConfig } from "../../../site.config";
 import Container from "../ui/Container.astro";
 
 const products = await getPublishedProducts();
 const entries = products.filter(({ data }) => data.featured);
 const featured = (entries.length ? entries : products).slice(0, 5);
-const productHref = (slug: string) => siteConfig.sampleDetailSlug === slug ? `/products/${slug}/` : `/products/#${slug}`;
+const productHref = (slug: string) => `/products/${slug}/`;
 ---
 
 {featured.length > 0 && (
@@ -26,7 +25,7 @@ const productHref = (slug: string) => siteConfig.sampleDetailSlug === slug ? `/p
             <p class="home-card-meta">{String(index + 1).padStart(2, "0")} · {index < 4 ? "Core focus" : "Custom requirements"}</p>
             <h3><a href={productHref(data.slug)}>{data.title}</a></h3>
             <p>{data.summary}</p>
-            <a class="home-card-link" href={productHref(data.slug)}>{index < 4 ? "View sourcing scope" : "Send a custom request"}</a>
+            <a class="home-card-link" href={productHref(data.slug)}>{index < 4 ? "View sourcing scope" : "Explore custom sourcing"}</a>
           </article>
         ))}
       </div>

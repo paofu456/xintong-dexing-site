@@ -1,0 +1,75 @@
+---
+import Breadcrumbs from "./Breadcrumbs.astro";
+import PageHeroAside from "./PageHeroAside.astro";
+import PageHeroCopy from "./PageHeroCopy.astro";
+import Container from "./ui/Container.astro";
+import type { BreadcrumbItem } from "../lib/schema";
+
+interface Action {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary" | "light" | "outline-light";
+}
+
+interface Aside {
+  title: string;
+  body?: string;
+  links?: { label: string; href: string }[];
+}
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  kicker?: string;
+  title: string;
+  lead?: string;
+  body?: string;
+  variant?: "white" | "warm" | "navy" | "photo";
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  aside?: Aside;
+  actions?: Action[];
+}
+
+const {
+  breadcrumbs,
+  kicker,
+  title,
+  lead,
+  body,
+  variant = "white",
+  image,
+  imageAlt,
+  imageCaption = "Illustrative image",
+  aside,
+  actions = [],
+} = Astro.props;
+
+const isPhoto = variant === "photo" && image;
+const hasAside = Boolean(aside);
+---
+
+{isPhoto ? (
+  <section class="page-header page-header--photo">
+    <img class="page-header-photo" src={image} alt={imageAlt} width="1800" height="1202" fetchpriority="high" />
+    <div class="page-header-overlay" aria-hidden="true"></div>
+    <Container class="page-header-media-inner">
+      <Breadcrumbs items={breadcrumbs} theme="dark" />
+      <div class:list={["page-header-grid", !aside && "page-header-grid--single"]}>
+        <div><PageHeroCopy kicker={kicker} title={title} lead={lead} body={body} actions={actions} /></div>
+        {aside && <PageHeroAside aside={aside} />}
+      </div>
+    </Container>
+    <p class="page-header-caption">{imageCaption}</p>
+  </section>
+) : (
+  <section class:list={["page-header", variant === "warm" && "page-header--warm", variant === "navy" && "page-header--navy"]}>
+    <Container class="page-header-inner">
+      <Breadcrumbs items={breadcrumbs} theme={variant === "navy" ? "dark" : "light"} />
+      <div class:list={["page-header-grid", !hasAside && "page-header-grid--single"]}>
+        <div><PageHeroCopy kicker={kicker} title={title} lead={lead} body={body} actions={actions} /></div>
+        {aside && <PageHeroAside aside={aside} />}
+      </div>
+    </Container>
+  </section>
+)}

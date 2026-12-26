@@ -1,0 +1,180 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import PageHero from "../../components/PageHero.astro";
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { serviceSchema } from "../../lib/schema";
+
+const title = "Commercial Interiors Sourcing in China | XTDX Global";
+const description = "China sourcing support for commercial interiors and fit-out projects: furniture, architectural hardware, supplier comparison and production follow-up.";
+
+const categories = [
+  {
+    title: "Architectural hardware",
+    body: "Handles, drawer slides, hinges, bathroom hardware, door and window fittings, and related furniture components matched to drawings, finish schedules and sample references.",
+  },
+  {
+    title: "Commercial furniture and components",
+    body: "Seating, tables, casegoods and furniture components for offices, retail, food and beverage, and mixed-use environments.",
+  },
+  {
+    title: "Public-area and commercial fittings",
+    body: "Selected fixtures and fittings for common areas, subject to a clear specification and supplier capability.",
+  },
+  {
+    title: "Appliances and smart equipment",
+    body: "Commercial appliances, cleaning equipment and selected smart devices where the project brief includes them.",
+  },
+];
+
+const support = [
+  {
+    title: "Translate drawings and finish schedules into a supplier brief",
+    body: "We organise the item list, confirm the fixed requirements and identify the questions a supplier needs answered before quoting.",
+  },
+  {
+    title: "Compare suppliers on the same specification",
+    body: "We request quotations against one brief and separate genuine price differences from differences in material, finish, loading, packaging or exclusions.",
+  },
+  {
+    title: "Coordinate samples and finish approvals",
+    body: "We track sample requests, comments and revisions so the approved finish or component is tied to a clear record before bulk production.",
+  },
+  {
+    title: "Follow production and inspection",
+    body: "We follow agreed checkpoints and arrange inspection before shipment where required, checking dimensions, finish, quantity and packing against the approved specification.",
+  },
+  {
+    title: "Consolidate across suppliers",
+    body: "Where a fit-out package spans several suppliers, we check ready dates, packing and documents and coordinate collection with your nominated forwarder.",
+  },
+];
+
+const buyers = [
+  "Commercial fit-out contractors",
+  "Commercial furniture importers and distributors",
+  "Architectural hardware distributors",
+  "Interior project procurement teams",
+  "Furniture manufacturers and specifiers sourcing components",
+  "Retail, hospitality and workplace project buyers",
+];
+
+const sendList = [
+  "Hardware schedule, drawings or item list",
+  "Finish and material references",
+  "Dimensions, loading or performance requirements",
+  "Sample or model references",
+  "Quantities by item and finish",
+  "Destination city or port",
+  "Target delivery date and packaging requirements",
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schema={[serviceSchema({ name: "Commercial interiors sourcing in China", description, path: "/industries/commercial-interiors/" })]}
+>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries/" }, { label: "Commercial Interiors" }]}
+    kicker="Commercial interiors · 02"
+    title="Sourcing support for commercial interiors and fit-out projects."
+    lead="Furniture, architectural hardware and commercial fittings matched to drawings, finish schedules and sample approvals."
+    body="Commercial interiors are won or lost in the details: a handle finish that does not match the drawing, a hinge that cannot carry the door, a sample approved without recording the revision. We coordinate those details across suppliers so the buying team can make clear decisions before production."
+    aside={{
+      title: "Related services",
+      links: [
+        { label: "Supplier development and screening", href: "/services/#supplier-development" },
+        { label: "Factory visits and capability checks", href: "/services/#factory-visits" },
+        { label: "Like-for-like quotation and cost analysis", href: "/services/#quotation-analysis" },
+        { label: "Sampling and specification control", href: "/services/#sampling" },
+        { label: "Quality inspection and production follow-up", href: "/services/#quality-follow-up" },
+      ],
+    }}
+    actions={[{ label: "Discuss a fit-out requirement", href: "/request-a-quote/" }]}
+  />
+
+  <section class="site-section" aria-labelledby="interiors-scope">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Sourcing scope</p>
+          <h2 id="interiors-scope">What we source for commercial interiors.</h2>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 2.2rem;">
+        {categories.map((category, index) => (
+          <article class="step-item">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{category.title}</h3>
+            <p>{category.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class="site-section-note"><a class="text-link" href="/products/">See all sourcing categories</a></p>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="interiors-support">
+    <Container>
+      <div class="split split-wide">
+        <div>
+          <p class="page-kicker">Where we help</p>
+          <h2 class="home-section-title" id="interiors-support" style="margin-top: .65rem;">Keeping the fit-out package consistent from drawing to delivery.</h2>
+          <p class="site-section-intro">A commercial fit-out package often spans several suppliers and finish schedules. We keep the specification, samples and approvals tied to the same record.</p>
+          <div class="step-grid" style="margin-top: 1.8rem;">
+            {support.map((item, index) => (
+              <article class="step-item">
+                <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="quote-aside" style="position: static;">
+          <div class="quote-aside-block">
+            <h2>Typical commercial-interiors buyers</h2>
+            <ul class="check-list">
+              {buyers.map((buyer) => <li>{buyer}</li>)}
+            </ul>
+          </div>
+          <div class="quote-aside-block">
+            <h2>Illustrative project scenario</h2>
+            <p><strong>Commercial fit-out hardware package</strong></p>
+            <p>A fit-out contractor needs handles, hinges, drawer slides, bathroom hardware and door fittings across several finish schedules, with sample approvals before production.</p>
+            <p><a class="text-link" href="/project-scenarios/#commercial-interiors">Read the full scenario</a></p>
+          </div>
+          <div class="quote-aside-block">
+            <h2>What to send</h2>
+            <ul class="check-list">
+              {sendList.map((item) => <li>{item}</li>)}
+            </ul>
+            <p style="margin-top: 1.1rem;"><a class="btn btn-primary" href="/request-a-quote/">Discuss a fit-out requirement</a></p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-tight" aria-labelledby="interiors-reading">
+    <Container>
+      <div class="site-section-heading">
+        <div>
+          <p class="page-kicker">Related reading</p>
+          <h2 id="interiors-reading">Furniture hardware sourcing: a specification checklist.</h2>
+        </div>
+        <a class="text-link" href="/insights/furniture-hardware-sourcing-checklist/">Read the guide</a>
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Start a fit-out brief"
+    title="Discuss a fit-out requirement."
+    body="Send the hardware schedule, drawings or item list you have. We will confirm what is missing and how to compare supplier responses on the same basis."
+    primaryLabel="Discuss a fit-out requirement"
+    secondaryLabel="Read the hardware sourcing checklist"
+    secondaryHref="/insights/furniture-hardware-sourcing-checklist/"
+  />
+</BaseLayout>

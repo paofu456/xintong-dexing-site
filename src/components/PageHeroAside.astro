@@ -1,0 +1,23 @@
+---
+interface Aside {
+  title: string;
+  body?: string;
+  links?: { label: string; href: string }[];
+}
+
+interface Props {
+  aside: Aside;
+}
+
+const { aside } = Astro.props;
+---
+
+<div class="page-header-aside">
+  <h2>{aside.title}</h2>
+  {aside.body && <p>{aside.body}</p>}
+  {aside.links && aside.links.length > 0 && (
+    <ul>
+      {aside.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  )}
+</div>

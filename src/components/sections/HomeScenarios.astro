@@ -1,0 +1,28 @@
+---
+import { scenarios } from "../../data/site";
+import Container from "../ui/Container.astro";
+---
+
+<section class="home-scenarios" aria-labelledby="home-scenarios-title">
+  <Container>
+    <div class="home-section-heading">
+      <div>
+        <p class="home-kicker">Project scenarios</p>
+        <h2 id="home-scenarios-title" class="home-section-title">How sourcing projects take shape.</h2>
+      </div>
+      <a class="home-text-link" href="/project-scenarios/">View project scenarios</a>
+    </div>
+    <p class="home-section-intro">Every buying list has its own constraints. These scenarios show how we structure the work when a project spans several categories or suppliers.</p>
+    <p class="disclaimer">These scenarios illustrate how we structure typical sourcing projects. They are not completed client case studies.</p>
+    <div class="scenario-grid">
+      {scenarios.map((scenario) => (
+        <article class="scenario-card">
+          <p class="page-kicker">{scenario.label}</p>
+          <h3>{scenario.title}</h3>
+          <p>{scenario.body}</p>
+          <a class="text-link" href={scenario.href}>{scenario.linkLabel}</a>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>

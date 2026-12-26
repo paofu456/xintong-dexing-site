@@ -1,14 +1,16 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import Container from "../../components/ui/Container.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProducts } from "../../lib/products";
-import { siteConfig } from "../../../site.config";
+import { serviceSchema } from "../../lib/schema";
 
 export async function getStaticPaths() {
-  return (await getPublishedProducts())
-    .filter(({ data }) => !siteConfig.sampleDetailSlug || data.slug === siteConfig.sampleDetailSlug)
-    .map((product) => ({ params: { slug: product.data.slug }, props: { product } }));
+  return (await getPublishedProducts()).map((product) => ({
+    params: { slug: product.data.slug },
+    props: { product },
+  }));
 }
 
 interface Props {
@@ -18,18 +20,15 @@ interface Props {
 const { product } = Astro.props;
 const { data } = product;
 const { Content } = await render(product);
-const quoteSubject = encodeURIComponent(`Purchasing list: ${data.title}`);
+const route = `/products/${data.slug}/`;
+const schema = [
+  serviceSchema({ name: data.title, description: data.seo.description, path: route }),
+];
 ---
 
-<BaseLayout title={data.seo.title} description={data.seo.description}>
+<BaseLayout title={data.seo.title} description={data.seo.description} schema={schema}>
   <Container class="product-detail">
-    <nav class="product-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/products/">Products</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{data.title}</span>
-    </nav>
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products/" }, { label: data.title }]} />
 
     <section class="product-detail-hero">
       <div class="product-detail-aside">
@@ -40,7 +39,7 @@ const quoteSubject = encodeURIComponent(`Purchasing list: ${data.title}`);
         <h1>{data.title}</h1>
         <p>{data.summary}</p>
         <div class="product-detail-actions">
-          <a class="product-detail-button" href="#contact">Discuss your requirements</a>
+          <a class="product-detail-button" href="/request-a-quote/">Discuss your requirements</a>
           <a class="product-detail-link" href="/products/">View all sourcing categories</a>
         </div>
       </div>
@@ -58,8 +57,8 @@ const quoteSubject = encodeURIComponent(`Purchasing list: ${data.title}`);
             </ul>
           </div>
         ))}
-        <a class="product-detail-email" href={`mailto:ling.zhao@xtdxglobal.com?subject=${quoteSubject}`}>
-          Email this brief
+        <a class="product-detail-email" href="/request-a-quote/">
+          Prepare an inquiry
           <span aria-hidden="true">→</span>
         </a>
       </aside>
@@ -82,7 +81,7 @@ const quoteSubject = encodeURIComponent(`Purchasing list: ${data.title}`);
       </div>
       <div class="home-contact-details">
         <div class="home-contact-actions">
-          <a class="home-button home-button-light" href={`mailto:ling.zhao@xtdxglobal.com?subject=${quoteSubject}`}>Send us your purchasing list</a>
+          <a class="home-button home-button-light" href="/request-a-quote/">Send us your purchasing list</a>
           <a class="home-button home-button-outline" href="/products/">Back to categories</a>
         </div>
         <p class="home-contact-email">Or email <a href="mailto:ling.zhao@xtdxglobal.com">ling.zhao@xtdxglobal.com</a></p>

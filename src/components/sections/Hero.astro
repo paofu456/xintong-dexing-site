@@ -1,11 +1,10 @@
 ---
 import company from "../../data/company.json";
-import { siteConfig } from "../../../site.config";
 import Container from "../ui/Container.astro";
 
-const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/";
-const secondaryHref = siteConfig.sampleDetailSlug ? "/products/" : "/services/";
-const secondaryLabel = siteConfig.sampleDetailSlug ? "Explore sourcing categories" : "Explore our services";
+const quoteHref = "/request-a-quote/";
+const secondaryHref = "/services/";
+const secondaryLabel = "Explore our services";
 ---
 
 <section class="home-hero">
@@ -15,7 +14,7 @@ const secondaryLabel = siteConfig.sampleDetailSlug ? "Explore sourcing categorie
     <div class="home-hero-copy">
       <h1 class="home-hero-title">Your sourcing partner <br />in China.</h1>
       <p class="home-hero-subhead">From a single product to a complete purchasing list.</p>
-      <p class="home-hero-body">We help overseas businesses find reliable suppliers, compare sourcing options and manage procurement across China.</p>
+      <p class="home-hero-body">XTDX Global helps overseas businesses find reliable suppliers, compare sourcing options and manage procurement across China. You work directly with founder Amanda Hou from the first brief to final handover.</p>
       <div class="home-hero-actions">
         <a class="home-button home-button-light" href={quoteHref}>Send us your purchasing list</a>
         <a class="home-button home-button-outline" href={secondaryHref}>{secondaryLabel}</a>

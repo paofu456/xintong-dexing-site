@@ -13,6 +13,9 @@ specifications:
     value: Product photo; technical drawing; existing sample or model number; bill of materials; packaging or replacement-part requirement
   - label: We clarify
     value: Fixed and flexible specifications; supplier feasibility; tooling, sample or minimum-order implications; details needed for a meaningful quote
+related:
+  label: Send a custom request
+  href: /request-a-quote/
 seo:
   title: Custom China Sourcing Requests | XTDX Global
   description: Send a photo, technical drawing, model number or purchasing list to XTDX Global for custom China sourcing review.

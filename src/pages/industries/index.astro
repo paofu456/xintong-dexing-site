@@ -1,0 +1,136 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import PageHero from "../../components/PageHero.astro";
+import Container from "../../components/ui/Container.astro";
+import { industries } from "../../data/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { absoluteUrl } from "../../lib/schema";
+
+const title = "Industries We Serve | Hospitality, Interiors & Facilities";
+const description = "Sourcing support for hospitality, commercial interiors and facility management — from supplier research and quote comparison to samples and follow-up.";
+
+const focusReasons = [
+  {
+    title: "Projects combine categories",
+    body: "A single hotel refurbishment or commercial fit-out can touch furniture, hardware, linen, appliances and maintenance supplies. Coordinating those categories together reduces inconsistent specifications and duplicate follow-up.",
+  },
+  {
+    title: "Supplier bases overlap",
+    body: "The same factory or trading partner may appear across several categories. Knowing where those overlaps exist helps us compare options without treating every item as a separate search.",
+  },
+  {
+    title: "Details need follow-up",
+    body: "A quotation is only the beginning. Samples, finish approvals, production checkpoints and packing details determine whether the delivered order matches the brief.",
+  },
+];
+
+const workingSteps = [
+  ["Organise the list", "group items by category, supplier type and decision stage."],
+  ["Confirm the specification", "separate what is fixed from what can flex."],
+  ["Compare on the same basis", "request quotations against one brief."],
+  ["Follow the order", "keep samples, production and packing aligned."],
+  ["Hand over clearly", "provide records your team can use for the next order."],
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Industries we serve",
+    description,
+    url: absoluteUrl("/industries/"),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: industries.map((industry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: industry.title,
+        url: absoluteUrl(industry.href),
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Industries" }]}
+    kicker="Industries"
+    title="Sourcing focused on three buying environments."
+    lead="We focus on the categories, suppliers and project rhythms behind hospitality, commercial interiors and facility management."
+    body="These three environments often share the same supplier base: furniture, hardware, fixtures, operating supplies, appliances and maintenance products. That overlap is useful when one buying list crosses categories — and it is why we keep the work structured around the project rather than a single product line."
+    aside={{
+      title: "Focus industries",
+      links: industries.map((industry) => ({ label: industry.title, href: industry.href })),
+    }}
+  />
+
+  <section class="site-section" aria-labelledby="industry-environments">
+    <Container>
+      <div class="site-section-heading">
+        <div>
+          <p class="page-kicker">Buying environments</p>
+          <h2 id="industry-environments">Three industries. One accountable buying process.</h2>
+        </div>
+      </div>
+      <div class="industry-grid">
+        {industries.map((industry, index) => (
+          <article class="industry-card">
+            <p class="industry-card-index">{String(index + 1).padStart(2, "0")}</p>
+            <h3><a href={industry.href}>{industry.title}</a></h3>
+            <p>{industry.overview}</p>
+            <a class="text-link" href={industry.href}>{industry.linkLabel}</a>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="industry-focus">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Why focus matters</p>
+          <h2 id="industry-focus">The work is easier to control when the categories are connected.</h2>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 2.2rem;">
+        {focusReasons.map((reason) => (
+          <article class="step-item" style="border-top: 0;">
+            <h3>{reason.title}</h3>
+            <p>{reason.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="industry-process">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">How we work across industries</p>
+          <h2 id="industry-process">One process, adapted to the project.</h2>
+        </div>
+      </div>
+      <ol class="step-grid step-grid-5">
+        {workingSteps.map(([titleText, body], index) => (
+          <li class="step-item">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{titleText}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Not sure where your list fits?"
+    title="Not sure which category your list belongs to?"
+    body="Send the list as it is. We will help organise the categories and confirm what information is needed to review it properly."
+    primaryLabel="Send us your purchasing list"
+    secondaryLabel="Explore sourcing categories"
+    secondaryHref="/products/"
+  />
+</BaseLayout>

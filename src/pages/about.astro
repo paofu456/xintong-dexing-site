@@ -1,0 +1,177 @@
+---
+import CtaBand from "../components/CtaBand.astro";
+import PageHero from "../components/PageHero.astro";
+import Container from "../components/ui/Container.astro";
+import company from "../data/company.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { absoluteUrl, organizationSchema, personSchema } from "../lib/schema";
+
+const title = "About XTDX Global | Founder-Led China Sourcing Partner";
+const description = "XTDX Global is a founder-led China sourcing partner based in Shenzhen, supporting overseas buyers in hospitality, commercial interiors and facility management.";
+
+const buyerMeaning = [
+  {
+    title: "International education and cross-cultural communication",
+    body: "Experience studying and working across markets helps us understand the buyer's brief and communicate it clearly to Chinese suppliers.",
+  },
+  {
+    title: "Research and project management",
+    body: "A consulting background in economic research and analysis supports structured supplier research, comparison and follow-up.",
+  },
+  {
+    title: "Real purchasing and operations experience",
+    body: "Two years running operations and purchasing for a home-furnishings retail business, including parking systems, property equipment, office supplies and commercial fixtures.",
+  },
+  {
+    title: "A buyer's view of cost, quality and timing",
+    body: "We ask what is included in the price, where quality risk sits, what can move the lead time and what happens after delivery.",
+  },
+  {
+    title: "A Shenzhen base",
+    body: "Direct access to the Pearl River Delta and wider China supplier base, with English and Mandarin communication.",
+  },
+  {
+    title: "Founder-led involvement",
+    body: "Amanda stays involved in the work. You are not passed to a separate account layer between the brief and the supplier.",
+  },
+];
+
+const principles = [
+  {
+    title: "Buyer-side perspective",
+    body: "We look at the requirement from the purchasing team's side of the table and make the trade-offs visible.",
+  },
+  {
+    title: "Research-led comparison",
+    body: "Supplier options are checked against the same brief, so price differences can be separated from specification differences.",
+  },
+  {
+    title: "Clear boundaries",
+    body: "We are a sourcing and procurement partner, not a manufacturer. We coordinate the work; the selected supplier manufactures the product.",
+  },
+  {
+    title: "Direct accountability",
+    body: "Amanda remains involved from the first brief to final handover, so decisions and follow-up stay consistent.",
+  },
+];
+
+const details = [
+  ["Brand", "XTDX Global"],
+  ["Legal entity", company.legalName],
+  ["Founder", "Amanda Hou"],
+  ["Registered in", "Beijing, China"],
+  ["Business base", "Shenzhen, China"],
+  ["Working languages", "English and Mandarin"],
+  ["Business email", company.email],
+  ["WhatsApp", company.whatsapp],
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About XTDX Global",
+    description,
+    url: absoluteUrl("/about/"),
+    mainEntity: { "@id": absoluteUrl("/about/#amanda-hou") },
+  },
+  personSchema(),
+  organizationSchema(),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+    kicker="About XTDX Global"
+    title="I've been on your side of the purchasing table."
+    lead="XTDX Global was founded by Amanda Hou to give overseas buyers a direct, buyer-side point of contact in China."
+    aside={{
+      title: "Start a conversation",
+      body: "Send a purchasing list, product photos or drawings. We will review the requirement and reply with practical questions and a clear next step.",
+      links: [
+        { label: "Request a quote", href: "/request-a-quote/" },
+        { label: "How we work", href: "/how-it-works/" },
+        { label: "Project scenarios", href: "/project-scenarios/" },
+      ],
+    }}
+    actions={[{ label: "Talk to Amanda", href: "/request-a-quote/" }]}
+  />
+
+  <section class="site-section" aria-labelledby="founder-story">
+    <Container>
+      <div class="split">
+        <div>
+          <p class="page-kicker">Founder story</p>
+          <h2 class="home-section-title" id="founder-story" style="margin-top: .65rem;">A practical view from the buying side.</h2>
+        </div>
+        <div class="article-prose">
+          <p>Amanda Hou graduated from the University of Toronto and began her career in economic research and consulting. For the past two years, she served as executive director of a home-furnishings retail business in China, managing operations and buying everything from parking systems and property equipment to office supplies and commercial fixtures.</p>
+          <p>That work gave her a direct view of what buyers need from a supplier: a clear specification, an honest comparison, realistic timing and someone who follows through after the order is placed. She now works with overseas businesses that need that same discipline applied to sourcing across China.</p>
+          <p>Amanda is based in Shenzhen, close to the Pearl River Delta's manufacturing base. She stays involved from the first brief to final handover, so decisions and follow-up remain consistent.</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="buyer-meaning">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">What that means for buyers</p>
+          <h2 id="buyer-meaning">Experience that translates into clearer buying decisions.</h2>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 2.2rem;">
+        {buyerMeaning.map((item, index) => (
+          <article class="step-item" style="border-top: 0;">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="about-principles">
+    <Container>
+      <div class="split">
+        <div>
+          <p class="page-kicker">How we work</p>
+          <h2 class="home-section-title" id="about-principles" style="margin-top: .65rem;">Clear principles. Direct involvement.</h2>
+          <div class="step-grid" style="margin-top: 1.6rem;">
+            {principles.map((principle) => (
+              <article class="step-item">
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p class="page-kicker">Company details</p>
+          <h2 class="home-section-title" style="margin-top: .65rem;">XTDX Global at a glance.</h2>
+          <table class="detail-table">
+            <tbody>
+              {details.map(([label, value]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  <td>{label === "Business email" ? <a class="text-link" href={`mailto:${value}`}>{value}</a> : value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Talk directly with Amanda"
+    title="Talk directly with Amanda."
+    body="Send the purchasing list, product photos or drawings you have. We will review the requirement and reply with practical questions and a clear next step."
+    primaryLabel="Talk to Amanda"
+    secondaryLabel="Contact us on WhatsApp"
+  />
+</BaseLayout>

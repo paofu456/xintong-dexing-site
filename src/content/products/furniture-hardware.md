@@ -13,6 +13,9 @@ specifications:
     value: Handles, knobs and pulls; drawer slides and runners; hinges; bathroom hardware; door and window fittings; furniture components
   - label: Send with your brief
     value: Dimensions or mounting standard; material and finish; load or performance requirement; sample or model reference; quantities by item and finish
+related:
+  label: Commercial Interiors
+  href: /industries/commercial-interiors/
 seo:
   title: Furniture & Architectural Hardware Sourcing | XTDX Global
   description: Source furniture hardware, handles, drawer slides, hinges, bathroom fittings and architectural hardware through XTDX Global in China.

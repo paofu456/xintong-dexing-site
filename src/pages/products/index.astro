@@ -1,13 +1,32 @@
 ---
 import Container from "../../components/ui/Container.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishedProducts } from "../../lib/products";
-import { siteConfig } from "../../../site.config";
+import { absoluteUrl } from "../../lib/schema";
 
 const products = await getPublishedProducts();
 const title = "China Sourcing Categories | Furniture, Hardware & Supplies";
 const description = "Explore XTDX Global's China sourcing categories: furniture hardware, facility maintenance supplies, hospitality supplies, appliances and custom sourcing.";
-const quoteSubject = encodeURIComponent("Purchasing list for XTDX Global");
+const route = "/products/";
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "China sourcing categories",
+    description,
+    url: absoluteUrl(route),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: products.map(({ data }, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: data.title,
+        url: absoluteUrl(`/products/${data.slug}/`),
+      })),
+    },
+  },
+];
 
 const quoteSteps = [
   {
@@ -29,7 +48,7 @@ const quoteSteps = [
 ];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} schema={schema}>
   <section class="products-hero">
     <img
       class="products-hero-image"
@@ -41,11 +60,7 @@ const quoteSteps = [
     />
     <div class="products-hero-overlay" aria-hidden="true"></div>
     <Container class="products-hero-inner">
-      <nav class="products-breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Products</span>
-      </nav>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} theme="dark" />
       <p class="home-kicker products-hero-kicker">Sourcing scope</p>
       <h1 class="products-hero-title">Sourcing across the categories that keep projects moving.</h1>
       <p class="products-hero-lead">Four core categories, plus custom sourcing for requirements outside the list.</p>
@@ -84,20 +99,21 @@ const quoteSteps = [
 
       <div class="products-scope-list">
         {products.map(({ data }, index) => {
-          const detailHref = siteConfig.sampleDetailSlug === data.slug ? `/products/${data.slug}/` : undefined;
+          const detailHref = `/products/${data.slug}/`;
           const label = index < 4 ? "Core focus" : "Outside the core list";
           return (
-            <article id={data.slug} class:list={["products-scope-card", detailHref && "products-scope-card-featured"]}>
+            <article id={data.slug} class="products-scope-card">
               <p class="products-scope-index">{String(index + 1).padStart(2, "0")}</p>
               <div class="products-scope-overview">
                 <p class="products-scope-label">{label}</p>
-                <h2>{detailHref ? <a href={detailHref}>{data.title}</a> : data.title}</h2>
+                <h2><a href={detailHref}>{data.title}</a></h2>
                 <p class="products-scope-summary">{data.summary}</p>
-                {detailHref && (
-                  <a class="products-scope-link" href={detailHref}>
-                    Explore {data.title}
-                    <span aria-hidden="true">→</span>
-                  </a>
+                <a class="products-scope-link" href={detailHref}>
+                  Explore {data.title}
+                  <span aria-hidden="true">→</span>
+                </a>
+                {data.related && (
+                  <p style="margin-top: .75rem;"><a class="text-link" href={data.related.href}>{data.related.label}</a></p>
                 )}
               </div>
               <div class="products-scope-specs">
@@ -153,8 +169,8 @@ const quoteSteps = [
       </div>
       <div class="home-contact-details">
         <div class="home-contact-actions">
-          <a class="home-button home-button-light" href={`mailto:ling.zhao@xtdxglobal.com?subject=${quoteSubject}`}>Send us your purchasing list</a>
-          <a class="home-button home-button-outline" href="/#sourcing-scope">Back to sourcing scope</a>
+          <a class="home-button home-button-light" href="/request-a-quote/">Send us your purchasing list</a>
+          <a class="home-button home-button-outline" href="/services/">Explore our services</a>
         </div>
         <p class="home-contact-email">Or email <a href="mailto:ling.zhao@xtdxglobal.com">ling.zhao@xtdxglobal.com</a></p>
         <p class="home-contact-meta">Based in Shenzhen, China · GMT+8</p>

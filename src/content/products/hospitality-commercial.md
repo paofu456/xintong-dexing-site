@@ -13,6 +13,9 @@ specifications:
     value: Guestroom supplies; hotel linen and bedding; commercial furniture; food-service items; public-area fittings; housekeeping supplies
   - label: Send with your brief
     value: Size, material and colour; quantities; packing and labelling; property standard; sample or reference photograph; destination and timing
+related:
+  label: Hospitality
+  href: /industries/hospitality/
 seo:
   title: Hospitality & Commercial Supplies Sourcing | XTDX Global
   description: Source guestroom supplies, hotel linen, commercial furniture and hospitality operating items through XTDX Global in China.

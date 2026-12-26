@@ -13,6 +13,9 @@ specifications:
     value: Cleaning machines and parts; parking-system components; common-area fixtures; maintenance tools; water pumps and related parts
   - label: Send with your brief
     value: Equipment model or part number; dimensions or duty requirement; installation photos; quantity and repeat frequency; compatibility constraints
+related:
+  label: Facility Management
+  href: /industries/facility-management/
 seo:
   title: Facility & Maintenance Supplies Sourcing | XTDX Global
   description: Source commercial cleaning equipment, parking components, maintenance tools, pumps and spare parts through XTDX Global in China.

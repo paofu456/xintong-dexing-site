@@ -1,0 +1,29 @@
+---
+interface Action {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary" | "light" | "outline-light";
+}
+
+interface Props {
+  kicker?: string;
+  title: string;
+  lead?: string;
+  body?: string;
+  actions?: Action[];
+}
+
+const { kicker, title, lead, body, actions = [] } = Astro.props;
+---
+
+{kicker && <p class="page-kicker">{kicker}</p>}
+<h1 class="page-title">{title}</h1>
+{lead && <p class="page-lead">{lead}</p>}
+{body && <p class="page-body">{body}</p>}
+{actions.length > 0 && (
+  <div class="page-header-actions">
+    {actions.map((action) => (
+      <a class:list={["btn", `btn-${action.variant ?? "primary"}`]} href={action.href}>{action.label}</a>
+    ))}
+  </div>
+)}

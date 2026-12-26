@@ -1,0 +1,30 @@
+---
+import { breadcrumbSchema, type BreadcrumbItem } from "../lib/schema";
+
+interface Props {
+  items: BreadcrumbItem[];
+  theme?: "light" | "dark";
+}
+
+const { items, theme = "light" } = Astro.props;
+const schema = breadcrumbSchema(items, Astro.url.pathname);
+---
+
+<nav class:list={["page-breadcrumb", theme === "dark" && "page-breadcrumb-dark"]} aria-label="Breadcrumb">
+  <ol>
+    {items.map((item, index) => {
+      const current = index === items.length - 1;
+      return (
+        <li>
+          {current || !item.href ? (
+            <span aria-current={current ? "page" : undefined}>{item.label}</span>
+          ) : (
+            <a href={item.href}>{item.label}</a>
+          )}
+          {!current && <span aria-hidden="true">/</span>}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

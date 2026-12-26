@@ -1,0 +1,279 @@
+---
+import CtaBand from "../components/CtaBand.astro";
+import PageHero from "../components/PageHero.astro";
+import Container from "../components/ui/Container.astro";
+import { engagementModels } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { serviceSchema } from "../lib/schema";
+
+const title = "China Sourcing Services | Supplier Research & Procurement";
+const description = "China sourcing services for overseas buyers: supplier research, factory visits, quote comparison, custom sourcing, samples, inspection and follow-up.";
+
+const valuePoints = [
+  {
+    title: "One brief, multiple categories",
+    body: "Send one purchasing list covering furniture, hardware, facility supplies, hospitality items and appliances. We organise the categories and confirm what each supplier needs to quote.",
+  },
+  {
+    title: "Buyer-side comparison",
+    body: "We ask the questions a buyer asks: what is included, what is excluded, where quality risk sits and what can move the lead time. Quotations are compared on the same specification.",
+  },
+  {
+    title: "On-the-ground follow-up",
+    body: "Based in Shenzhen, we can coordinate supplier communication, samples, production checkpoints, inspection and consolidation without handing the project to a third party.",
+  },
+];
+
+const serviceGroups = [
+  {
+    title: "Find and compare suppliers",
+    services: [
+      {
+        id: "supplier-development",
+        number: "01",
+        title: "Supplier development and screening",
+        body: "We start with the requirement, not a directory list. We identify suppliers whose product range, process, capacity and export experience fit the brief, then screen them before requesting quotations.",
+        receive: [
+          "A shortlist of relevant suppliers",
+          "Basic company and capability checks",
+          "Clear notes on fit, gaps and open questions",
+          "A recommended next step for each option",
+        ],
+      },
+      {
+        id: "factory-visits",
+        number: "02",
+        title: "Factory visits and capability checks",
+        body: "When the requirement justifies a visit, we arrange and coordinate an on-site check of the supplier's operations, equipment and quality controls. The visit is scoped to the risks that matter for your product.",
+        receive: [
+          "A visit plan based on your specification",
+          "Photo and written observations from the visit",
+          "Follow-up questions and corrective actions where needed",
+          "A clear view of whether the supplier is suitable for the next stage",
+        ],
+      },
+      {
+        id: "quotation-analysis",
+        number: "03",
+        title: "Like-for-like quotation and cost analysis",
+        body: "We prepare a consistent quotation request and compare responses on the same basis: specification, quantity, packaging, lead time, payment terms and exclusions. Where there is room to improve cost without changing the agreed specification, we show the options.",
+        receive: [
+          "A comparison of supplier quotations",
+          "Notes on exclusions, assumptions and specification differences",
+          "Options for cost improvement where they are real",
+          "A clear recommendation, with the trade-offs stated",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Define and customise the product",
+    services: [
+      {
+        id: "custom-sourcing",
+        number: "04",
+        title: "Custom sourcing",
+        body: "If the item is not in a standard catalogue, send a photo, drawing, sample reference, model number or purchasing list. We clarify the specification and identify suppliers that can respond to the requirement.",
+        receive: [
+          "Feedback on whether the requirement is clear enough to request a quote",
+          "Supplier options for the custom item",
+          "Questions on tooling, minimum quantities, materials and finishes",
+          "A comparison of feasible routes before samples begin",
+        ],
+      },
+      {
+        id: "sampling",
+        number: "05",
+        title: "Sampling and specification control",
+        body: "We coordinate sample requests, record feedback and keep revisions tied to the approved specification. The aim is to reduce ambiguity before production starts.",
+        receive: [
+          "A sample schedule and approval record",
+          "Comments on materials, finishes, dimensions and packaging",
+          "A clear list of unresolved points before bulk production",
+          "Confirmation that the final specification matches the approved sample",
+        ],
+      },
+    ],
+  },
+  {
+    title: "Follow the order through",
+    services: [
+      {
+        id: "quality-follow-up",
+        number: "06",
+        title: "Quality inspection and production follow-up",
+        body: "We follow agreed production checkpoints and arrange inspection before shipment where required. The check is based on the approved specification and any agreed packing or labelling requirements.",
+        receive: [
+          "Production status updates at agreed checkpoints",
+          "An inspection plan based on the approved specification",
+          "Photo and written findings",
+          "Follow-up on agreed corrective actions before shipment",
+        ],
+      },
+      {
+        id: "consolidation",
+        number: "07",
+        title: "Consolidation and shipping coordination",
+        body: "When goods come from several suppliers, we coordinate collection, check packing and documents against the order, and consolidate where the shipment plan allows. We work with your nominated forwarder or the logistics arrangement you choose.",
+        receive: [
+          "A consolidation plan by supplier and ready date",
+          "Packing and document checks before collection",
+          "Coordination with your forwarder",
+          "A handover record for the consolidated shipment",
+        ],
+      },
+      {
+        id: "ongoing-support",
+        number: "08",
+        title: "Ongoing purchasing support",
+        body: "For repeat orders and multi-category buying, we maintain the working brief, supplier records and order history so the next purchase begins with context rather than a blank page.",
+        receive: [
+          "A maintained category and supplier record",
+          "Repeat-order checks against the approved specification",
+          "A clear log of open questions and follow-up",
+          "A consistent point of contact for new items",
+        ],
+      },
+    ],
+  },
+];
+
+const principles = [
+  {
+    title: "We do not pretend to be a manufacturer",
+    body: "We coordinate sourcing and procurement. The selected supplier is responsible for manufacturing; we make that boundary clear at the start.",
+  },
+  {
+    title: "We compare on the same basis",
+    body: "A lower quote is not automatically a lower cost. We separate specification differences from genuine cost differences so the comparison is useful.",
+  },
+  {
+    title: "We keep decisions with you",
+    body: "You approve the supplier, the sample, the specification and the order. We organise the work and make the trade-offs visible.",
+  },
+];
+
+const schema = serviceGroups.flatMap((group) =>
+  group.services.map((service) =>
+    serviceSchema({
+      name: service.title,
+      description: service.body,
+      path: `/services/#${service.id}`,
+    }),
+  ),
+);
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+    kicker="Sourcing services"
+    title="Sourcing services built around your brief."
+    lead="From supplier research to final handover, we manage the purchasing work that sits between your requirement and the supplier."
+    body="XTDX Global works as an extension of your purchasing team in China. We do not sell a fixed catalogue. We clarify the requirement, compare suppliers on the same basis and follow the order through agreed checkpoints."
+    variant="photo"
+    image="/media/company/lobby-12934594.jpg"
+    imageAlt="Illustrative photograph of a contemporary hotel lounge with upholstered seating, brass tables and natural light."
+    actions={[{ label: "Tell us what you need to buy", href: "/request-a-quote/" }]}
+  />
+
+  <section class="site-section" aria-labelledby="services-value">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Where we add value</p>
+          <h2 id="services-value">One brief. Several categories. A single point of follow-up.</h2>
+        </div>
+        <p class="site-section-intro">Buying across categories usually means chasing more suppliers, more samples and more inconsistencies. We bring the work into one structured brief and keep the decisions visible.</p>
+      </div>
+      <div class="grid-3" style="margin-top: 2.4rem;">
+        {valuePoints.map((point, index) => (
+          <article class="step-item" style="border-top: 0;">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{point.title}</h3>
+            <p>{point.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="services-list">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Services</p>
+          <h2 id="services-list">Eight ways we support a sourcing brief.</h2>
+        </div>
+        <p class="site-section-intro">Each service can stand alone or form part of a wider sourcing engagement. Scope and responsibilities are agreed before work begins.</p>
+      </div>
+      {serviceGroups.map((group) => (
+        <div class="service-group">
+          <h3>{group.title}</h3>
+          {group.services.map((service) => (
+            <article id={service.id} class="service-row">
+              <p class="service-row-num">{service.number}</p>
+              <div class="service-row-copy">
+                <h4>{service.title}</h4>
+                <p>{service.body}</p>
+              </div>
+              <div class="service-row-receive">
+                <p>What you receive</p>
+                <ul class="check-list">
+                  {service.receive.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      ))}
+    </Container>
+  </section>
+
+  <section id="solutions" class="site-section" aria-labelledby="services-engagements">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Ways to work with us</p>
+          <h2 id="services-engagements">Ways to work with XTDX Global.</h2>
+        </div>
+        <p class="site-section-intro">The same service principles apply whether you need one item sourced or a multi-category programme managed over time. We confirm the scope, responsibilities and any service fee before work begins.</p>
+      </div>
+      <div class="grid-4" style="margin-top: 2.4rem;">
+        {engagementModels.map((model, index) => (
+          <article class="step-item">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{model.title}</h3>
+            <p>{model.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-navy" aria-labelledby="services-principles">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Working principles</p>
+          <h2 id="services-principles">Clear boundaries. Visible trade-offs.</h2>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 2.2rem;">
+        {principles.map((principle) => (
+          <article class="site-process-card">
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Start a purchasing conversation"
+    title="Tell us what you need to buy."
+    body="Send a product photo, drawing, model number or a complete purchasing list. We will review the details and reply with practical questions and a clear next step."
+    primaryLabel="Send us your purchasing list"
+  />
+</BaseLayout>

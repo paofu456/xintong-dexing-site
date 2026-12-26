@@ -1,0 +1,179 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import PageHero from "../../components/PageHero.astro";
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { serviceSchema } from "../../lib/schema";
+
+const title = "Hospitality Sourcing in China | FF&E & OS&E Support";
+const description = "Hospitality sourcing in China for hotels, resorts and serviced apartments: FF&E, OS&E, furniture, linen, guest supplies and appliances.";
+
+const categories = [
+  {
+    title: "Guestroom and public-area furniture",
+    body: "Commercial furniture and furniture components for guestrooms, lounges, restaurants and public areas, including seating, tables and casegoods where the specification is clear.",
+  },
+  {
+    title: "Furniture and bathroom hardware",
+    body: "Handles, drawer slides, hinges, bathroom fittings and other architectural hardware tied to the furniture or room schedule.",
+  },
+  {
+    title: "Hotel linen and guest supplies",
+    body: "Bedding, towels, guestroom consumables and operating supplies where a clear specification, quantity and packing standard can be provided.",
+  },
+  {
+    title: "Appliances and operating equipment",
+    body: "Guestroom small appliances, commercial appliances, cleaning equipment and selected smart devices, subject to the intended market and electrical requirements.",
+  },
+];
+
+const support = [
+  {
+    title: "Organise FF&E and OS&E into one working list",
+    body: "We help separate fixed furniture and hardware from operating supplies and equipment, then confirm which suppliers can quote each group and where the handoffs need to be controlled.",
+  },
+  {
+    title: "Compare kitchen, guestroom and public-area suppliers on one brief",
+    body: "We issue consistent quotation requests and compare price, specification, packing, lead time and exclusions. A lower headline price is not treated as lower cost if the specification is different.",
+  },
+  {
+    title: "Manage samples and finish approvals",
+    body: "We coordinate samples, record comments and keep revisions linked to the approved item. Where a finish or material is substituted, the change is documented before production.",
+  },
+  {
+    title: "Follow production and inspection",
+    body: "We follow agreed production checkpoints and arrange inspection before shipment where required, using the approved specification and packing requirements as the reference.",
+  },
+  {
+    title: "Consolidate suppliers where practical",
+    body: "When several suppliers are shipping to the same destination, we check ready dates, packing and documents and coordinate collection with your nominated forwarder.",
+  },
+];
+
+const buyers = [
+  "Regional hotel groups and apartment operators",
+  "Hotel-supply importers and wholesalers",
+  "FF&E and OS&E purchasing teams",
+  "Hospitality project managers and procurement consultants",
+  "Furniture and architectural hardware distributors serving hospitality projects",
+];
+
+const sendList = [
+  "Room or area schedule, if available",
+  "Product photos, drawings, model numbers or reference images",
+  "Material, finish and dimensional requirements",
+  "Quantities by item",
+  "Destination city or port",
+  "Target opening or delivery date",
+  "Packing, labelling or documentation requirements",
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schema={[serviceSchema({ name: "Hospitality sourcing in China", description, path: "/industries/hospitality/" })]}
+>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Industries", href: "/industries/" }, { label: "Hospitality" }]}
+    kicker="Hospitality · 01"
+    title="Sourcing support for hospitality projects and hotel supply programs."
+    lead="From guestroom furniture and bathroom hardware to linen, guest supplies and appliances, we coordinate multiple suppliers around one approved specification."
+    body="Hospitality buying brings together fixed furniture, operating supplies, replacement items and project deadlines. We help buyers keep those categories aligned so one unclear specification or supplier does not hold up the rest of the list."
+    aside={{
+      title: "Related services",
+      links: [
+        { label: "Supplier development and screening", href: "/services/#supplier-development" },
+        { label: "Like-for-like quotation and cost analysis", href: "/services/#quotation-analysis" },
+        { label: "Sampling and specification control", href: "/services/#sampling" },
+        { label: "Quality inspection and production follow-up", href: "/services/#quality-follow-up" },
+        { label: "Consolidation and shipping coordination", href: "/services/#consolidation" },
+      ],
+    }}
+    actions={[{ label: "Send us your hotel purchasing list", href: "/request-a-quote/" }]}
+  />
+
+  <section class="site-section" aria-labelledby="hospitality-scope">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Sourcing scope</p>
+          <h2 id="hospitality-scope">What we source for hospitality.</h2>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 2.2rem;">
+        {categories.map((category, index) => (
+          <article class="step-item">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{category.title}</h3>
+            <p>{category.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class="site-section-note"><a class="text-link" href="/products/">See all sourcing categories</a></p>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="hospitality-support">
+    <Container>
+      <div class="split split-wide">
+        <div>
+          <p class="page-kicker">Where we help</p>
+          <h2 class="home-section-title" id="hospitality-support" style="margin-top: .65rem;">Keeping the hotel list aligned from brief to handover.</h2>
+          <p class="site-section-intro">Hospitality projects bring together fixed furniture, operating supplies and replacement items with different approval steps and lead times. We keep those threads connected.</p>
+          <div class="step-grid" style="margin-top: 1.8rem;">
+            {support.map((item, index) => (
+              <article class="step-item">
+                <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="quote-aside" style="position: static;">
+          <div class="quote-aside-block">
+            <h2>Typical hospitality buyers</h2>
+            <ul class="check-list">
+              {buyers.map((buyer) => <li>{buyer}</li>)}
+            </ul>
+          </div>
+          <div class="quote-aside-block">
+            <h2>Illustrative project scenario</h2>
+            <p><strong>Hospitality refurbishment and operating supplies</strong></p>
+            <p>A regional hotel operator is refurbishing guestrooms and public areas while restocking operating supplies. The list covers furniture, bathroom hardware, linen, guestroom appliances and public-area fittings.</p>
+            <p><a class="text-link" href="/project-scenarios/#hospitality">Read the full scenario</a></p>
+          </div>
+          <div class="quote-aside-block">
+            <h2>What to send</h2>
+            <ul class="check-list">
+              {sendList.map((item) => <li>{item}</li>)}
+            </ul>
+            <p style="margin-top: 1.1rem;"><a class="btn btn-primary" href="/request-a-quote/">Send us your hotel purchasing list</a></p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-tight" aria-labelledby="hospitality-reading">
+    <Container>
+      <div class="site-section-heading">
+        <div>
+          <p class="page-kicker">Related reading</p>
+          <h2 id="hospitality-reading">FF&E and OS&E: what hospitality buyers should coordinate before ordering.</h2>
+        </div>
+        <a class="text-link" href="/insights/hospitality-ffe-ose-consolidation/">Read the guide</a>
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Start a hospitality brief"
+    title="Send us your hotel purchasing list."
+    body="Share your room schedule, purchasing list or design references. We will review the categories, approval steps and supplier handoffs before you request quotations."
+    primaryLabel="Send us your hotel purchasing list"
+    secondaryLabel="Explore hospitality sourcing articles"
+    secondaryHref="/insights/hospitality-ffe-ose-consolidation/"
+  />
+</BaseLayout>

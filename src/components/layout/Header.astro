@@ -6,11 +6,9 @@ import Container from "../ui/Container.astro";
 
 const path = Astro.url.pathname;
 const isHomeHero = path === "/";
-const navigation = siteConfig.sampleDetailSlug
-  ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
-  : siteConfig.navigation;
+const navigation = siteConfig.navigation;
 const isActive = (href: string) => href === "/" ? path === "/" : path.startsWith(href);
-const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/";
+const quoteHref = "/request-a-quote/";
 ---
 
 <header id="site-header" data-home-hero={isHomeHero ? "true" : "false"} class:list={["site-header", isHomeHero && "site-header--overlay"]}>
@@ -28,7 +26,7 @@ const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/"
       ))}
     </nav>
 
-    <a href={quoteHref} class="site-quote-link">{copy.requestQuote}</a>
+    <a href={quoteHref} class="site-quote-link" aria-current={isActive(quoteHref) ? "page" : undefined}>{copy.requestQuote}</a>
 
     <button id="menu-toggle" type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">Menu</button>
   </Container>
@@ -69,10 +67,22 @@ const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/"
     if (event.key === "Escape") closeMenu();
   });
 
+  menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+
+  document.addEventListener("click", (event) => {
+    if (!header || !menu?.classList.contains("is-open")) return;
+    if (!header.contains(event.target as Node)) closeMenu();
+  });
+
   const updateHeader = () => {
     if (!header || header.dataset.homeHero !== "true") return;
     header.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.72);
   };
+
+  const desktop = window.matchMedia("(min-width: 68rem)");
+  desktop.addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
 
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });

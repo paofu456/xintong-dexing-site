@@ -1,0 +1,215 @@
+---
+import CtaBand from "../components/CtaBand.astro";
+import PageHero from "../components/PageHero.astro";
+import Container from "../components/ui/Container.astro";
+import { engagementModels } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "How Our China Sourcing Process Works | XTDX Global";
+const description = "A clear five-stage sourcing process: brief, supplier research, like-for-like quotes, samples and production follow-up, inspection and consolidation.";
+
+const stages = [
+  {
+    number: "01",
+    title: "Share the brief and confirm scope",
+    send: "Photos, drawings, model numbers, a purchasing list or a project schedule. Include quantities, destination and any known material, finish, packing or testing requirements.",
+    work: "Review the list, group the categories, flag missing information and confirm the scope, responsibilities and any service fee before work begins.",
+    receive: "A clear working brief and a short list of questions that affect sourcing, cost or timing.",
+  },
+  {
+    number: "02",
+    title: "Supplier research and like-for-like quotations",
+    work: "Identify suppliers that fit the brief, screen them for capability and request quotations against the same specification. Where cost can improve without changing the agreed specification, we set out the options.",
+    receive: "A comparison of supplier options showing price, specification, exclusions, lead time and open questions. Factory visits are arranged when the requirement justifies one.",
+  },
+  {
+    number: "03",
+    title: "Samples and specification approval",
+    work: "Coordinate samples and revisions, record your comments and keep each approval tied to the item being quoted.",
+    receive: "A sample record, clear approval points and a list of unresolved details before bulk production.",
+  },
+  {
+    number: "04",
+    title: "Production follow-up and inspection",
+    work: "Follow agreed production checkpoints and arrange inspection before shipment where required. The check is based on the approved specification, packing and labelling requirements.",
+    receive: "Production status updates at agreed points, photo and written inspection findings, and follow-up on corrective actions before shipment.",
+  },
+  {
+    number: "05",
+    title: "Consolidation and handover",
+    work: "When goods come from several suppliers, we check packings and documents, coordinate ready dates and consolidate where the shipment plan allows. We work with your nominated forwarder or the logistics arrangement you choose.",
+    receive: "A consolidation plan, a packing/document check and a handover record for collection.",
+  },
+];
+
+const inputs = [
+  {
+    title: "Product information",
+    items: [
+      "Photos, drawings, model numbers or sample references",
+      "Material, finish, dimensions and performance requirements",
+      "Packaging, labelling or documentation requirements",
+    ],
+  },
+  {
+    title: "Buying information",
+    items: [
+      "Quantity by item",
+      "Destination city or port",
+      "Target delivery or opening date",
+      "Any required testing, certification or market standard",
+    ],
+  },
+  {
+    title: "Decision information",
+    items: [
+      "Who approves samples and quotations",
+      "Which requirements are fixed and which can flex",
+      "Your preferred shipping or forwarder arrangement",
+    ],
+  },
+];
+
+const notDo = [
+  "We do not claim to be a manufacturer. Manufacturing is carried out by the selected supplier.",
+  "We do not publish a fixed catalogue or promise a saving before the brief and quotations are reviewed.",
+  "We do not treat a low headline price as lower cost when the specification is different.",
+  "We do not ask you to hand over decisions that should remain yours.",
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How our China sourcing process works",
+    description,
+    step: stages.map((stage, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: stage.title,
+      text: stage.work,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "How It Works" }]}
+    kicker="How it works"
+    title="A clear process from brief to delivery."
+    lead="You do not need to know every factory in China. You need a clear brief, an honest comparison and someone on the ground who follows through."
+    body="Our process keeps the decisions visible and the work moving. You approve the supplier, sample, specification and order; we organise the sourcing activity and follow-up in China."
+    aside={{
+      title: "Useful pages",
+      links: [
+        { label: "Sourcing services", href: "/services/" },
+        { label: "Sourcing categories", href: "/products/" },
+        { label: "Ways to work with us", href: "/services/#solutions" },
+        { label: "Project scenarios", href: "/project-scenarios/" },
+      ],
+    }}
+    actions={[{ label: "Start with your list", href: "/request-a-quote/" }]}
+  />
+
+  <section class="site-section" aria-labelledby="process-stages">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">The process</p>
+          <h2 id="process-stages">Five stages from brief to handover.</h2>
+        </div>
+        <p class="site-section-intro">Each stage has a clear output. You know what we need from you, what we are doing and what you receive before the next decision.</p>
+      </div>
+      <div class="stage-list">
+        {stages.map((stage) => (
+          <article class="stage">
+            <p class="stage-num">{stage.number}</p>
+            <div>
+              <h3>{stage.title}</h3>
+              {stage.send && (
+                <div class="stage-detail">
+                  <div><p class="stage-label">What you send</p><p>{stage.send}</p></div>
+                </div>
+              )}
+            </div>
+            <div class="stage-detail">
+              <div><p class="stage-label">What we do</p><p>{stage.work}</p></div>
+              <div><p class="stage-label">What you receive</p><p>{stage.receive}</p></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="process-inputs">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">What we need from you</p>
+          <h2 id="process-inputs">The details that make the first comparison useful.</h2>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 2.2rem;">
+        {inputs.map((group, index) => (
+          <article class="step-item" style="border-top: 0;">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{group.title}</h3>
+            <ul class="check-list">
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="process-decisions">
+    <Container>
+      <div class="split">
+        <div>
+          <p class="page-kicker">What stays with you</p>
+          <h2 class="home-section-title" style="margin-top: .65rem;">You make the commercial decisions.</h2>
+          <p class="site-section-intro">That includes supplier selection, sample approval, order placement, shipping method and the final price agreed with the supplier.</p>
+          <p class="site-section-intro">We organise the sourcing work and keep the process visible so those decisions are based on a clear comparison rather than an incomplete quotation.</p>
+        </div>
+        <div>
+          <p class="page-kicker">Ways to work with XTDX Global</p>
+          <div class="step-grid" style="margin-top: 1rem;">
+            {engagementModels.map((model, index) => (
+              <article class="step-item">
+                <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+                <h3>{model.title}</h3>
+                <p>{model.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-navy" aria-labelledby="process-boundaries">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Clear boundaries</p>
+          <h2 id="process-boundaries">What we do not do.</h2>
+        </div>
+      </div>
+      <ul class="check-list" style="margin-top: 1.8rem; max-width: 58rem;">
+        {notDo.map((item) => <li>{item}</li>)}
+      </ul>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Start with the list you already have"
+    title="Start with the list you already have."
+    body="It does not need to be perfect. Send the photos, drawings, model numbers or spreadsheet and we will help identify what is missing."
+    primaryLabel="Start with your list"
+    secondaryLabel="Explore our services"
+    secondaryHref="/services/"
+  />
+</BaseLayout>

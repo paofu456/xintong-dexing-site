@@ -1,48 +1,57 @@
 ---
-import { copy } from "../../lib/copy";
 import company from "../../data/company.json";
-import { siteConfig } from "../../../site.config";
-import { getPublishedProducts } from "../../lib/products";
 import Container from "../ui/Container.astro";
 
-const { name, legalName, phone, email, whatsapp, whatsappUrl, address, location } = company;
-const dial = phone ? phone.replace(/[^\d+]/g, "") : "";
-const categories = [...new Set((await getPublishedProducts()).map(({ data }) => data.category).filter(Boolean))];
-const navigation = siteConfig.sampleDetailSlug
-  ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
-  : siteConfig.navigation;
+const { name, legalName, email, whatsapp, whatsappUrl } = company;
 const year = new Date().getFullYear();
+
+const explore = [
+  { label: "Services", href: "/services/" },
+  { label: "Industries", href: "/industries/" },
+  { label: "Products", href: "/products/" },
+  { label: "How It Works", href: "/how-it-works/" },
+  { label: "Project Scenarios", href: "/project-scenarios/" },
+];
+
+const companyLinks = [
+  { label: "About", href: "/about/" },
+  { label: "Insights", href: "/insights/" },
+  { label: "FAQ", href: "/faq/" },
+  { label: "Request a Quote", href: "/request-a-quote/" },
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+];
 ---
 
-<footer id="contact" class="forge-footer forge-footer-expanded">
-  <Container class:list={["forge-footer-columns", categories.length > 0 && "has-categories"]}>
-    <div class="forge-footer-brand">
+<footer class="site-footer">
+  <Container class="site-footer-grid">
+    <div class="site-footer-brand">
       <a href="/" aria-label={name}>
         {company.logoReverse
           ? <img src={company.logoReverse} alt={name} width="1876" height="284" loading="lazy" />
           : <strong>{company.shortName || name}</strong>}
       </a>
       <p>{company.description}</p>
+      <p class="site-footer-note">Illustrative photography is used for atmosphere and does not depict XTDX offices, team members or client projects.</p>
     </div>
-    <nav aria-label={copy.footerNavigation}>
-      <h2>{copy.footerNavigation}</h2>
-      <ul>{navigation.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    <nav aria-label="Explore">
+      <h2>Explore</h2>
+      <ul>{explore.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
     </nav>
-    {categories.length > 0 && (
-      <nav aria-label={copy.category}>
-        <h2>Sourcing areas</h2>
-        <ul>{categories.map(category => <li><a href={`/products/?category=${encodeURIComponent(category)}`}>{category}</a></li>)}</ul>
-      </nav>
-    )}
-    <div class="forge-footer-contact">
-      <h2>{copy.contact}</h2>
-      {dial && <a class="forge-footer-phone" href={`tel:${dial}`}>{phone}</a>}
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>{companyLinks.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer-contact">
+      <h2>Contact</h2>
       {email && <a href={`mailto:${email}`}>{email}</a>}
-      {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${whatsapp}`}>WhatsApp</a>}
-      {(address || location) && <address>{address || location}</address>}
+      {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`Contact us on WhatsApp ${whatsapp}`}>WhatsApp {whatsapp}</a>}
+      <address>Shenzhen, China · GMT+8</address>
+      <p>Working languages: English and Mandarin</p>
     </div>
   </Container>
   <Container>
-    <div class="forge-footer-bottom"><p>© {year} {legalName || name}</p></div>
+    <div class="site-footer-bottom">
+      <p>© {year} {name}. Operated by {legalName || name}, registered in Beijing and based in Shenzhen, China.</p>
+    </div>
   </Container>
 </footer>

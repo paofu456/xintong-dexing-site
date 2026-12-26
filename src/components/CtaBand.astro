@@ -1,0 +1,51 @@
+---
+import company from "../data/company.json";
+import Container from "./ui/Container.astro";
+
+interface Props {
+  kicker?: string;
+  title: string;
+  body: string;
+  primaryLabel: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  showEmail?: boolean;
+  meta?: string;
+}
+
+const {
+  kicker,
+  title,
+  body,
+  primaryLabel,
+  primaryHref = "/request-a-quote/",
+  secondaryLabel = "Contact us on WhatsApp",
+  secondaryHref = company.whatsappUrl,
+  showEmail = true,
+  meta = "Based in Shenzhen, China · GMT+8",
+} = Astro.props;
+const secondaryExternal = /^https?:\/\//i.test(secondaryHref);
+---
+
+<section class="site-cta">
+  <Container class="site-cta-grid">
+    <div>
+      {kicker && <p class="page-kicker">{kicker}</p>}
+      <h2>{title}</h2>
+      <p class="site-cta-copy">{body}</p>
+    </div>
+    <div>
+      <div class="site-cta-actions">
+        <a class="btn btn-light" href={primaryHref}>{primaryLabel}</a>
+        {secondaryLabel && secondaryHref && (
+          <a class="btn btn-outline-light" href={secondaryHref} target={secondaryExternal ? "_blank" : undefined} rel={secondaryExternal ? "noreferrer" : undefined}>{secondaryLabel}</a>
+        )}
+      </div>
+      {showEmail && company.email && (
+        <p class="site-cta-email">Or email <a href={`mailto:${company.email}`}>{company.email}</a></p>
+      )}
+      {meta && <p class="site-cta-meta">{meta}</p>}
+    </div>
+  </Container>
+</section>

@@ -1,23 +1,63 @@
 ---
-import Button from "../components/ui/Button.astro";
 import Container from "../components/ui/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { makePageTitle } from "../lib/seo";
+import company from "../data/company.json";
+
+const sourcingLinks = [
+  { label: "Services", href: "/services/" },
+  { label: "Industries", href: "/industries/" },
+  { label: "Products and sourcing scope", href: "/products/" },
+  { label: "How it works", href: "/how-it-works/" },
+];
+
+const companyLinks = [
+  { label: "About XTDX Global", href: "/about/" },
+  { label: "Sourcing Insights", href: "/insights/" },
+  { label: "Request a Quote", href: "/request-a-quote/" },
+  { label: "Contact by email", href: `mailto:${company.email}` },
+  { label: "Contact on WhatsApp", href: company.whatsappUrl },
+];
 ---
 
 <BaseLayout
-  title={makePageTitle("Page not found")}
-  description="The requested page could not be found. Return to the company website home page or browse the product catalog."
+  title="Page not found | XTDX Global"
+  description="The page you requested could not be found."
   noindex={true}
 >
-  <section class="py-28 sm:py-40">
-    <Container class="text-center">
-      <p class="text-8xl font-extrabold text-[var(--color-primary)] sm:text-9xl">404</p>
-      <h1 class="mt-6 text-4xl font-extrabold sm:text-6xl">This page is off the production line.</h1>
-      <p class="mx-auto mt-5 max-w-xl text-lg text-[var(--color-muted)]">The URL may have changed or the page may no longer exist.</p>
-      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-        <Button href="/">Return home</Button>
-        <Button href="/products/" variant="secondary">Browse products</Button>
+  <section class="page-header page-header--navy">
+    <Container class="page-header-inner">
+      <p class="page-kicker">Error 404</p>
+      <h1 class="page-title">We couldn't find that page.</h1>
+      <p class="page-lead">The link may have changed, or the page may no longer exist. You can return to the homepage, review our China sourcing services or send us a purchasing list.</p>
+      <div class="page-header-actions">
+        <a class="btn btn-light" href="/">Back to home</a>
+        <a class="btn btn-outline-light" href="/services/">Explore our services</a>
+        <a class="btn btn-outline-light" href="/request-a-quote/">Send us your purchasing list</a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="not-found-links">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Helpful links</p>
+          <h2 id="not-found-links">Find what you were looking for.</h2>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top: 2rem;">
+        <article class="step-item" style="border-top: 0;">
+          <h3>Sourcing</h3>
+          <ul class="check-list">
+            {sourcingLinks.map((link) => <li><a class="text-link" href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </article>
+        <article class="step-item" style="border-top: 0;">
+          <h3>Company and contact</h3>
+          <ul class="check-list">
+            {companyLinks.map((link) => <li><a class="text-link" href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </article>
       </div>
     </Container>
   </section>

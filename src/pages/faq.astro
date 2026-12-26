@@ -1,0 +1,56 @@
+---
+import CtaBand from "../components/CtaBand.astro";
+import PageHero from "../components/PageHero.astro";
+import Container from "../components/ui/Container.astro";
+import { faqSections } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { faqSchema } from "../lib/schema";
+
+const title = "China Sourcing FAQ | XTDX Global";
+const description = "Answers to common questions about XTDX Global's China sourcing and procurement services, products, quotes, samples, quality checks and consolidation.";
+const allFaqs = faqSections.flatMap((section) => section.items);
+---
+
+<BaseLayout title={title} description={description} schema={[faqSchema(allFaqs)]}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
+    kicker="FAQ"
+    title="Questions buyers ask before they send a list."
+    lead="If your question is not covered here, send it with your inquiry and we will answer it directly."
+    aside={{
+      title: "Jump to",
+      links: faqSections.map((section) => ({ label: section.title, href: `#${section.id}` })),
+    }}
+  />
+
+  <section class="site-section" aria-label="Frequently asked questions">
+    <Container>
+      {faqSections.map((section, index) => (
+        <div id={section.id} class="faq-section">
+          <div class="split split-wide">
+            <div>
+              <p class="page-kicker">{String(index + 1).padStart(2, "0")}</p>
+              <h2 class="home-section-title" style="margin-top: .55rem;">{section.title}</h2>
+            </div>
+            <div class="faq-list" style="margin-top: 0;">
+              {section.items.map((faq) => (
+                <details class="faq-item">
+                  <summary>{faq.question}</summary>
+                  <div class="faq-answer"><p>{faq.answer}</p></div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Still have a question?"
+    title="Still have a question?"
+    body="Send it with your list. We will answer it as part of the first review."
+    primaryLabel="Send us your purchasing list"
+    secondaryLabel="Contact us on WhatsApp"
+  />
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import CtaBand from "../../components/CtaBand.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Container from "../../components/ui/Container.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedInsights } from "../../lib/insights";
+import { articleSchema, faqSchema } from "../../lib/schema";
+
+export async function getStaticPaths() {
+  return (await getPublishedInsights()).map((insight) => ({
+    params: { slug: insight.data.slug },
+    props: { insight },
+  }));
+}
+
+interface Props {
+  insight: CollectionEntry<"insights">;
+}
+
+const { insight } = Astro.props;
+const { data } = insight;
+const { Content } = await render(insight);
+const route = `/insights/${data.slug}/`;
+const normalizedFaqs = data.faqs.map(({ question, answer }) => ({
+  question,
+  answer: answer.replace(/\s+/g, " ").trim(),
+}));
+const schema = [
+  articleSchema({
+    headline: data.h1,
+    description: data.description,
+    path: route,
+    datePublished: data.published,
+    dateModified: data.updated,
+    author: data.author,
+    section: data.category,
+  }),
+  faqSchema(normalizedFaqs),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  type="article"
+  publishedTime={data.published}
+  modifiedTime={data.updated}
+  author={data.author}
+  schema={schema}
+>
+  <section class="page-header">
+    <Container class="page-header-inner">
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights/" }, { label: data.h1 }]} />
+      <p class="page-kicker" style="margin-top: 1.35rem;">{data.category}</p>
+      <h1 class="page-title" style="max-width: 26ch;">{data.h1}</h1>
+      <div class="article-meta">
+        <span>By {data.author}</span>
+        <span>Published {data.publishedLabel}</span>
+        <span>Reviewed {data.updatedLabel}</span>
+        <span>{data.readingTime} read</span>
+      </div>
+    </Container>
+  </section>
+
+  <Container class="article-layout">
+    <article class="article-prose">
+      <Content />
+      {data.faqs.length > 0 && (
+        <section class="article-faq" aria-labelledby="article-faq-title">
+          <h2 id="article-faq-title">Frequently asked questions</h2>
+          <div class="faq-list">
+            {data.faqs.map((faq) => (
+              <details class="faq-item">
+                <summary>{faq.question}</summary>
+                <div class="faq-answer">
+                  {faq.answer.split(/\n\n+/).map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+      <section class="author-box" aria-label="About the author">
+        <h2>About the author</h2>
+        <p>Amanda Hou is the founder of XTDX Global and is based in Shenzhen. She studied at the University of Toronto, worked in economic research and consulting, and spent two years as executive director of a home-furnishings retail business in China, where she managed operations and procurement.</p>
+      </section>
+    </article>
+    <aside class="article-aside" aria-label="Article details">
+      <h2>About this article</h2>
+      <dl>
+        <div><dt>Author</dt><dd>{data.author}</dd></div>
+        <div><dt>Published</dt><dd>{data.publishedLabel}</dd></div>
+        <div><dt>Last reviewed</dt><dd>{data.updatedLabel}</dd></div>
+        <div><dt>Category</dt><dd>{data.category}</dd></div>
+      </dl>
+      <a class="btn btn-primary" href="/request-a-quote/">Send us your purchasing list</a>
+      <p class="article-aside-note">Have a question about your own list? Send it with your inquiry and we will answer directly.</p>
+    </aside>
+  </Container>
+
+  <CtaBand
+    kicker="Next step"
+    title={`${data.nextStep.primaryLabel}.`}
+    body={data.nextStep.body}
+    primaryLabel={data.nextStep.primaryLabel}
+    primaryHref={data.nextStep.primaryHref}
+    secondaryLabel={data.nextStep.secondaryLabel}
+    secondaryHref={data.nextStep.secondaryHref}
+  />
+</BaseLayout>
