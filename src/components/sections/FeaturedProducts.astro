@@ -1,0 +1,36 @@
+---
+import { getPublishedProducts } from "../../lib/products";
+import { siteConfig } from "../../../site.config";
+import Container from "../ui/Container.astro";
+
+const products = await getPublishedProducts();
+const entries = products.filter(({ data }) => data.featured);
+const featured = (entries.length ? entries : products).slice(0, 5);
+const productHref = (slug: string) => siteConfig.sampleDetailSlug === slug ? `/products/${slug}/` : `/products/#${slug}`;
+---
+
+{featured.length > 0 && (
+  <section id="sourcing-scope" class="home-scope">
+    <Container>
+      <div class="home-section-heading">
+        <div>
+          <p class="home-kicker">Sourcing scope</p>
+          <h2 class="home-section-title">Your purchasing list, handled across categories.</h2>
+        </div>
+        <a class="home-text-link" href="/products/">Explore sourcing categories</a>
+      </div>
+      <p class="home-section-intro">Most projects start with a supplier gap or a list of items that need to arrive together. We source across four core areas and take on custom requirements when the specification is clear.</p>
+      <div class="home-scope-grid">
+        {featured.map(({ data }, index) => (
+          <article class="home-scope-card">
+            <p class="home-card-meta">{String(index + 1).padStart(2, "0")} · {index < 4 ? "Core focus" : "Custom requirements"}</p>
+            <h3><a href={productHref(data.slug)}>{data.title}</a></h3>
+            <p>{data.summary}</p>
+            <a class="home-card-link" href={productHref(data.slug)}>{index < 4 ? "View sourcing scope" : "Send a custom request"}</a>
+          </article>
+        ))}
+      </div>
+      <p class="home-scope-note">We do not publish fixed prices or a large online catalogue. Every quotation is built around your specification, quantity and delivery requirement.</p>
+    </Container>
+  </section>
+)}

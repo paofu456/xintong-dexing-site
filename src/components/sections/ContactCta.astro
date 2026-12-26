@@ -1,0 +1,25 @@
+---
+import { siteConfig } from "../../../site.config";
+import company from "../../data/company.json";
+import Container from "../ui/Container.astro";
+
+const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/";
+---
+
+<section class="home-contact-band">
+  <Container class="home-contact-inner">
+    <div class="home-contact-lead">
+      <p class="home-kicker home-kicker-light">Start a purchasing conversation</p>
+      <h2>Send us your purchasing list.</h2>
+      <p class="home-contact-copy">Share a product photo, drawing, model number or complete buying list. We will review the details and reply with practical questions and a clear next step.</p>
+    </div>
+    <div class="home-contact-details">
+      <div class="home-contact-actions">
+        <a class="home-button home-button-light" href={quoteHref}>Send us your purchasing list</a>
+        <a class="home-button home-button-outline" href={company.whatsappUrl} target="_blank" rel="noreferrer">Contact us on WhatsApp</a>
+      </div>
+      <p class="home-contact-email">Or email <a href={`mailto:${company.email}`}>{company.email}</a></p>
+      <p class="home-contact-meta">Based in Shenzhen, China · GMT+8</p>
+    </div>
+  </Container>
+</section>

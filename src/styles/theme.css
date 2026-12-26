@@ -1,0 +1,19 @@
+:root {
+  --color-footer-bg: #051934;
+  --color-footer-text: #ffffff;
+  --color-footer-muted: #b9c7d5;
+  --color-footer-line: rgba(255, 255, 255, 0.16);
+  --color-ink: #111820;
+  --color-muted: #566575;
+  --color-surface: #ffffff;
+  --color-card: #ffffff;
+  --color-photo: #f7f6f2;
+  --color-line: #e4ebf1;
+  --color-primary: #051934;
+  --color-primary-dark: #0b2949;
+  --color-accent: #bfd1e2;
+  --font-heading: "Manrope", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --shadow-card: 0 12px 30px rgba(5, 25, 52, 0.08);
+  --radius-card: 0.2rem;
+}

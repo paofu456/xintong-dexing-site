@@ -1,0 +1,20 @@
+---
+import ContactCta from "../components/sections/ContactCta.astro";
+import FeaturedProducts from "../components/sections/FeaturedProducts.astro";
+import Hero from "../components/sections/Hero.astro";
+import HomeFounder from "../components/sections/HomeFounder.astro";
+import HomeProcess from "../components/sections/HomeProcess.astro";
+import HomeProof from "../components/sections/HomeProof.astro";
+import company from "../data/company.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { makePageTitle } from "../lib/seo";
+---
+
+<BaseLayout title={makePageTitle()} description={company.description}>
+  <Hero />
+  <HomeProof />
+  <FeaturedProducts />
+  <HomeProcess />
+  <HomeFounder />
+  <ContactCta />
+</BaseLayout>

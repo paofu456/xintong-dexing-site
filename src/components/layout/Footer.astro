@@ -1,0 +1,48 @@
+---
+import { copy } from "../../lib/copy";
+import company from "../../data/company.json";
+import { siteConfig } from "../../../site.config";
+import { getPublishedProducts } from "../../lib/products";
+import Container from "../ui/Container.astro";
+
+const { name, legalName, phone, email, whatsapp, whatsappUrl, address, location } = company;
+const dial = phone ? phone.replace(/[^\d+]/g, "") : "";
+const categories = [...new Set((await getPublishedProducts()).map(({ data }) => data.category).filter(Boolean))];
+const navigation = siteConfig.sampleDetailSlug
+  ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
+  : siteConfig.navigation;
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="forge-footer forge-footer-expanded">
+  <Container class:list={["forge-footer-columns", categories.length > 0 && "has-categories"]}>
+    <div class="forge-footer-brand">
+      <a href="/" aria-label={name}>
+        {company.logoReverse
+          ? <img src={company.logoReverse} alt={name} width="1876" height="284" loading="lazy" />
+          : <strong>{company.shortName || name}</strong>}
+      </a>
+      <p>{company.description}</p>
+    </div>
+    <nav aria-label={copy.footerNavigation}>
+      <h2>{copy.footerNavigation}</h2>
+      <ul>{navigation.map(item => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+    {categories.length > 0 && (
+      <nav aria-label={copy.category}>
+        <h2>Sourcing areas</h2>
+        <ul>{categories.map(category => <li><a href={`/products/?category=${encodeURIComponent(category)}`}>{category}</a></li>)}</ul>
+      </nav>
+    )}
+    <div class="forge-footer-contact">
+      <h2>{copy.contact}</h2>
+      {dial && <a class="forge-footer-phone" href={`tel:${dial}`}>{phone}</a>}
+      {email && <a href={`mailto:${email}`}>{email}</a>}
+      {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${whatsapp}`}>WhatsApp</a>}
+      {(address || location) && <address>{address || location}</address>}
+    </div>
+  </Container>
+  <Container>
+    <div class="forge-footer-bottom"><p>© {year} {legalName || name}</p></div>
+  </Container>
+</footer>

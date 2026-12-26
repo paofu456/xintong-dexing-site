@@ -1,0 +1,27 @@
+---
+import company from "../../data/company.json";
+import { siteConfig } from "../../../site.config";
+import Container from "../ui/Container.astro";
+
+const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/";
+const secondaryHref = siteConfig.sampleDetailSlug ? "/products/" : "/services/";
+const secondaryLabel = siteConfig.sampleDetailSlug ? "Explore sourcing categories" : "Explore our services";
+---
+
+<section class="home-hero">
+  <img class="home-hero-image" src={company.heroImage} alt={company.heroImageAlt} width="1800" height="1202" fetchpriority="high" />
+  <div class="home-hero-overlay" aria-hidden="true"></div>
+  <Container class="home-hero-inner">
+    <div class="home-hero-copy">
+      <h1 class="home-hero-title">Your sourcing partner <br />in China.</h1>
+      <p class="home-hero-subhead">From a single product to a complete purchasing list.</p>
+      <p class="home-hero-body">We help overseas businesses find reliable suppliers, compare sourcing options and manage procurement across China.</p>
+      <div class="home-hero-actions">
+        <a class="home-button home-button-light" href={quoteHref}>Send us your purchasing list</a>
+        <a class="home-button home-button-outline" href={secondaryHref}>{secondaryLabel}</a>
+      </div>
+      <p class="home-hero-sectors">Hospitality&nbsp; ·&nbsp; Commercial Interiors&nbsp; ·&nbsp; Facility Management</p>
+    </div>
+  </Container>
+  <p class="home-hero-caption">Illustrative image</p>
+</section>

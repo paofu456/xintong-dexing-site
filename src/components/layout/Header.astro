@@ -1,0 +1,79 @@
+---
+import { copy } from "../../lib/copy";
+import company from "../../data/company.json";
+import { siteConfig } from "../../../site.config";
+import Container from "../ui/Container.astro";
+
+const path = Astro.url.pathname;
+const isHomeHero = path === "/";
+const navigation = siteConfig.sampleDetailSlug
+  ? siteConfig.navigation.filter(({ href }) => href === "/" || href === "/products/")
+  : siteConfig.navigation;
+const isActive = (href: string) => href === "/" ? path === "/" : path.startsWith(href);
+const quoteHref = siteConfig.sampleDetailSlug ? "#contact" : "/request-a-quote/";
+---
+
+<header id="site-header" data-home-hero={isHomeHero ? "true" : "false"} class:list={["site-header", isHomeHero && "site-header--overlay"]}>
+  <Container class="site-header-inner">
+    <a href="/" aria-label={`${company.name} home`} class="site-logo-link">
+      {company.logoReverse && <img src={company.logoReverse} alt="" width="1876" height="284" class="site-logo-image site-logo-reverse" />}
+      {company.logo && <img src={company.logo} alt={company.name} width="1876" height="284" class="site-logo-image site-logo-primary" />}
+    </a>
+
+    <nav aria-label={siteConfig.language.startsWith("zh") ? "主导航" : "Primary navigation"} class="site-nav">
+      {navigation.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class:list={["site-nav-link", isActive(item.href) && "is-active"]}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a href={quoteHref} class="site-quote-link">{copy.requestQuote}</a>
+
+    <button id="menu-toggle" type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">Menu</button>
+  </Container>
+
+  <div id="mobile-menu" class="site-mobile-menu">
+    <Container class="site-mobile-menu-inner">
+      {navigation.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class="site-mobile-link">
+          {item.label}
+        </a>
+      ))}
+      <a href={quoteHref} class="site-mobile-quote">{copy.requestQuote}</a>
+    </Container>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const menu = document.querySelector<HTMLElement>("#mobile-menu");
+  const header = document.querySelector<HTMLElement>("#site-header");
+
+  const closeMenu = () => {
+    menu?.classList.remove("is-open");
+    button?.setAttribute("aria-expanded", "false");
+    button?.setAttribute("aria-label", "Open navigation");
+    if (button) button.textContent = "Menu";
+  };
+
+  button?.addEventListener("click", () => {
+    const willOpen = !(menu?.classList.contains("is-open") ?? false);
+    menu?.classList.toggle("is-open", willOpen);
+    button?.setAttribute("aria-expanded", String(willOpen));
+    button?.setAttribute("aria-label", willOpen ? "Close navigation" : "Open navigation");
+    if (button) button.textContent = willOpen ? "Close" : "Menu";
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  const updateHeader = () => {
+    if (!header || header.dataset.homeHero !== "true") return;
+    header.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.72);
+  };
+
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+</script>

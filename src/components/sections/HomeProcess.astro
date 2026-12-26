@@ -1,0 +1,48 @@
+---
+import Container from "../ui/Container.astro";
+
+const steps = [
+  {
+    title: "Share the brief",
+    body: "Send photos, drawings, model numbers or a full purchasing list. We confirm specifications, quantities, destination and the details that affect cost or timing.",
+  },
+  {
+    title: "Scope and supplier research",
+    body: "We define the sourcing brief, identify suitable suppliers and check capability against the requirement.",
+  },
+  {
+    title: "Like-for-like quotations",
+    body: "We request quotations on the same specification and compare price, quality, capacity and terms, showing meaningful options clearly.",
+  },
+  {
+    title: "Samples, production and quality",
+    body: "We coordinate samples, record approvals and follow agreed production checkpoints, including inspection before shipment where required.",
+  },
+  {
+    title: "Consolidation and handover",
+    body: "We consolidate goods from multiple suppliers, check packing and documents, and coordinate collection with your nominated forwarder.",
+  },
+];
+---
+
+<section class="home-process">
+  <Container>
+    <div class="home-section-heading home-section-heading-single">
+      <div>
+        <p class="home-kicker">How it works</p>
+        <h2 class="home-section-title">A clear process from brief to delivery.</h2>
+      </div>
+    </div>
+    <p class="home-section-intro">You do not need to know every factory in China. You need a clear brief, an honest comparison and someone on the ground who follows through.</p>
+    <ol class="home-process-grid">
+      {steps.map((step, index) => (
+        <li>
+          <span class="home-step-number">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="home-process-closing">You make the decisions. We keep the process moving.</p>
+  </Container>
+</section>
