@@ -8,13 +8,13 @@ import HomeFounder from "../components/sections/HomeFounder.astro";
 import HomeIndustries from "../components/sections/HomeIndustries.astro";
 import HomeInsights from "../components/sections/HomeInsights.astro";
 import HomeProcess from "../components/sections/HomeProcess.astro";
+import HomeProcurementExperience from "../components/sections/HomeProcurementExperience.astro";
 import HomeProof from "../components/sections/HomeProof.astro";
-import HomeScenarios from "../components/sections/HomeScenarios.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { organizationSchema, personSchema, websiteSchema } from "../lib/schema";
 
 const title = "XTDX Global | China Sourcing & Procurement Partner";
-const description = "XTDX Global helps overseas buyers source furniture, hardware, facility supplies and hospitality products from China with supplier research and quote comparison.";
+const description = "XTDX Global is a China sourcing and procurement partner helping overseas buyers compare suppliers, whole-life cost and long-term value.";
 ---
 
 <BaseLayout
@@ -24,10 +24,10 @@ const description = "XTDX Global helps overseas buyers source furniture, hardwar
 >
   <Hero />
   <HomeProof />
+  <HomeProcurementExperience />
   <HomeIndustries />
   <FeaturedProducts />
   <HomeProcess />
-  <HomeScenarios />
   <HomeFounder />
   <HomeInsights />
   <HomeBuyers />

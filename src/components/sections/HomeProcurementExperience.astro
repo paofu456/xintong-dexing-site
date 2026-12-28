@@ -1,0 +1,29 @@
+---
+import ExperienceCard from "../ExperienceCard.astro";
+import { procurementExperienceBoundary, procurementExperiences } from "../../data/procurement-experience";
+import Container from "../ui/Container.astro";
+---
+
+<section class="home-experience" aria-labelledby="home-experience-title">
+  <Container>
+    <div class="home-section-heading">
+      <div>
+        <p class="home-kicker">Procurement experience</p>
+        <h2 id="home-experience-title" class="home-section-title">We look beyond the purchase price.</h2>
+      </div>
+      <a class="home-text-link" href="/procurement-experience/">Explore procurement experience</a>
+    </div>
+    <p class="home-section-intro">
+      Better sourcing decisions, with long-term value in mind. Before founding XTDX Global, Amanda Hou handled
+      in-house procurement for commercial property operations in China. These three projects show how she evaluated
+      systems, hardware and operating costs over their full lifecycle.
+    </p>
+    <p class="home-experience-boundary">{procurementExperienceBoundary}</p>
+    <div class="experience-card-grid">
+      {procurementExperiences.map((experience) => <ExperienceCard experience={experience} />)}
+    </div>
+    <div class="home-experience-footer">
+      <a class="home-text-link experience-footer-muted" href="/project-scenarios/">Illustrative project scenarios</a>
+    </div>
+  </Container>
+</section>

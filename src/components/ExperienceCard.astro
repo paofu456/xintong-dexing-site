@@ -1,0 +1,21 @@
+---
+import type { ProcurementExperience } from "../data/procurement-experience";
+
+interface Props {
+  experience: ProcurementExperience;
+}
+
+const { experience } = Astro.props;
+const href = `/procurement-experience/${experience.slug}/`;
+---
+
+<article class="experience-card">
+  <div class="experience-card-top">
+    <p class="experience-card-index">{experience.index}</p>
+    <p class="experience-card-status">{experience.status}</p>
+  </div>
+  <h3><a href={href}>{experience.title}</a></h3>
+  <p class="experience-card-scope">{experience.keyScope}</p>
+  <p class="experience-card-summary">{experience.summary}</p>
+  <a class="home-card-link" href={href}>Read the project</a>
+</article>

@@ -1,0 +1,206 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import ExperienceCard from "../../components/ExperienceCard.astro";
+import PageHero from "../../components/PageHero.astro";
+import Container from "../../components/ui/Container.astro";
+import {
+  procurementExperienceBoundary,
+  procurementExperiences,
+  type ProcurementExperience,
+} from "../../data/procurement-experience";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { absoluteUrl } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return procurementExperiences.map((experience) => ({
+    params: { slug: experience.slug },
+    props: { experience },
+  }));
+}
+
+interface Props {
+  experience: ProcurementExperience;
+}
+
+const { experience } = Astro.props;
+const route = `/procurement-experience/${experience.slug}/`;
+const related = procurementExperiences.filter((item) => item.slug !== experience.slug);
+const isLightingProject = experience.slug === "energy-efficient-parking-lighting-retrofit";
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${experience.title} | Procurement Experience`,
+    description: experience.seo.description,
+    url: absoluteUrl(route),
+    about: { "@type": "Thing", name: experience.title },
+    isPartOf: {
+      "@type": "CollectionPage",
+      name: "Procurement Experience",
+      url: absoluteUrl("/procurement-experience/"),
+    },
+  },
+];
+---
+
+<BaseLayout title={experience.seo.title} description={experience.seo.description} schema={schema}>
+  <PageHero
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Procurement Experience", href: "/procurement-experience/" },
+      { label: experience.title },
+    ]}
+    kicker={`Founder procurement experience · ${experience.index}`}
+    title={experience.title}
+    lead={experience.summary}
+    body={procurementExperienceBoundary}
+    variant="warm"
+    aside={{
+      title: experience.status,
+      body: experience.keyScope,
+      links: [
+        { label: "All procurement experience", href: "/procurement-experience/" },
+        ...(isLightingProject
+          ? [{ label: "Energy-Efficient Lighting Solutions", href: "/products/energy-efficient-lighting/" }]
+          : []),
+        { label: "Discuss a similar requirement", href: "/request-a-quote/" },
+      ],
+    }}
+    actions={[
+      { label: "Discuss a similar requirement", href: "/request-a-quote/" },
+      { label: "Back to procurement experience", href: "/procurement-experience/", variant: "secondary" },
+    ]}
+  />
+
+  <section class="site-section" aria-labelledby="project-detail">
+    <Container class="experience-detail-grid">
+      <article class="article-prose experience-detail-prose">
+        <p class="page-kicker">Project record</p>
+        <h2 id="project-detail">What the project involved.</h2>
+        <h3>Context</h3>
+        <p>{experience.context}</p>
+        <h3>Requirement</h3>
+        <p>{experience.requirement}</p>
+        <h3>Approach</h3>
+        <p>{experience.approach}</p>
+        <h3>Outcome</h3>
+        <p>{experience.outcome}</p>
+        {isLightingProject && (
+          <p class="experience-inline-link">
+            <a href="/products/energy-efficient-lighting/">Explore Energy-Efficient Lighting Solutions</a>
+          </p>
+        )}
+      </article>
+
+      <aside class="experience-facts-panel" aria-labelledby="project-facts">
+        <p class="home-kicker">At a glance</p>
+        <h2 id="project-facts">{experience.title}</h2>
+        <dl class="experience-facts-list">
+          {experience.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="experience-scope-block">
+          <h3>Scope</h3>
+          <ul class="check-list">
+            {experience.scope.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <p class="experience-panel-note">
+          This is past in-house procurement experience in China, not an XTDX Global completed international trade
+          order or client case study.
+        </p>
+      </aside>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="project-decisions">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Procurement decisions</p>
+          <h2 id="project-decisions">What the buying decision had to cover.</h2>
+        </div>
+        <p class="site-section-intro">
+          A useful procurement decision connects the specification to how the system will operate, who will use it and
+          what it will cost over time.
+        </p>
+      </div>
+      <div class="experience-decision-grid">
+        {experience.decisionPoints.map((point, index) => (
+          <article class="experience-decision-card">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{point.title}</h3>
+            <p>{point.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="project-evidence">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Project evidence</p>
+          <h2 id="project-evidence">Space reserved for verified site material.</h2>
+        </div>
+        <p class="site-section-intro">
+          Original photographs, video and measured data will be added when the files and permission to publish are
+          provided. No stock photography, supplier names, prices or unverified savings figures are used to fill these
+          spaces.
+        </p>
+      </div>
+      <div class="experience-evidence-grid">
+        {experience.evidenceSlots.map((slot) => (
+          <article class="evidence-slot">
+            <div class="evidence-slot-media" aria-hidden="true">
+              <span>{slot.type}</span>
+              <p>Reserved</p>
+            </div>
+            <div class="evidence-slot-copy">
+              <p class="evidence-slot-type">{slot.type}</p>
+              <h3>{slot.title}</h3>
+              <p>{slot.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="experience-page-note">
+        All project claims on this page come from the information supplied by the client. Missing images, video and
+        measured performance data are intentionally left reserved rather than represented by illustrative material.
+      </p>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="more-experience">
+    <Container>
+      <div class="site-section-heading">
+        <div>
+          <p class="page-kicker">More procurement experience</p>
+          <h2 id="more-experience">Other projects in this series.</h2>
+        </div>
+        <a class="home-text-link" href="/procurement-experience/">View all procurement experience</a>
+      </div>
+      <div class="experience-card-grid experience-related-grid">
+        {related.map((item) => <ExperienceCard experience={item} />)}
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker={isLightingProject ? "Evaluate the operating case" : "Procurement experience"}
+    title={isLightingProject ? "Start with the operating conditions." : "Have a similar buying decision?"}
+    body={
+      isLightingProject
+        ? "Share the existing lamp details, quantity and operating pattern. We will help frame the supplier questions and compare options on a consistent basis."
+        : "Send the specification, site constraints or existing equipment details you have. We will help confirm what is clear and what needs to be verified before a quotation."
+    }
+    primaryLabel={isLightingProject ? "Discuss a lighting requirement" : "Discuss a similar requirement"}
+    secondaryLabel="Explore our services"
+    secondaryHref="/services/"
+  />
+</BaseLayout>

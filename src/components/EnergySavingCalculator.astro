@@ -1,0 +1,386 @@
+---
+import { calculatorCurrencies, calculatorDefaults } from "../data/energy-lighting";
+---
+
+<div class="calculator" id="energy-calculator-widget">
+  <form id="energy-calculator-form" class="calculator-form" novalidate>
+    <div class="calculator-form-head">
+      <p class="home-kicker">Energy-saving calculator</p>
+      <h3>Estimate the operating case.</h3>
+      <p class="calculator-intro">
+        Enter your existing lighting and proposed tube values. The example figures below are for illustration only
+        — they are not confirmed product specifications or a quotation.
+      </p>
+    </div>
+
+    <fieldset class="calculator-fieldset">
+      <legend>Existing lighting</legend>
+      <div class="calculator-field-grid">
+        <div class="calculator-field" data-field="oldW">
+          <label for="calc-old-w">Existing lamp power per unit (W)</label>
+          <input
+            id="calc-old-w"
+            data-input="oldW"
+            name="oldW"
+            type="number"
+            min="0"
+            step="0.1"
+            inputmode="decimal"
+            value={calculatorDefaults.oldW}
+            aria-describedby="calc-old-w-hint calc-old-w-error"
+          />
+          <p class="calculator-hint" id="calc-old-w-hint">Rated power of the lamp being replaced.</p>
+          <p class="calculator-field-error" id="calc-old-w-error" data-error="oldW" hidden></p>
+        </div>
+        <div class="calculator-field" data-field="quantity">
+          <label for="calc-quantity">Number of lamps</label>
+          <input
+            id="calc-quantity"
+            data-input="quantity"
+            name="quantity"
+            type="number"
+            min="1"
+            step="1"
+            inputmode="numeric"
+            value={calculatorDefaults.quantity}
+            aria-describedby="calc-quantity-hint calc-quantity-error"
+          />
+          <p class="calculator-hint" id="calc-quantity-hint">Total number of lamps in the area.</p>
+          <p class="calculator-field-error" id="calc-quantity-error" data-error="quantity" hidden></p>
+        </div>
+        <div class="calculator-field" data-field="hours">
+          <label for="calc-hours">Daily operating hours</label>
+          <input
+            id="calc-hours"
+            data-input="hours"
+            name="hours"
+            type="number"
+            min="0"
+            max="24"
+            step="0.5"
+            inputmode="decimal"
+            value={calculatorDefaults.hours}
+            aria-describedby="calc-hours-hint calc-hours-error"
+          />
+          <p class="calculator-hint" id="calc-hours-hint">Average operating hours per day, up to 24.</p>
+          <p class="calculator-field-error" id="calc-hours-error" data-error="hours" hidden></p>
+        </div>
+        <div class="calculator-field" data-field="price">
+          <label for="calc-price">Electricity price (per kWh)</label>
+          <input
+            id="calc-price"
+            data-input="price"
+            name="price"
+            type="number"
+            min="0"
+            step="0.01"
+            inputmode="decimal"
+            value={calculatorDefaults.price}
+            aria-describedby="calc-price-hint calc-price-error"
+          />
+          <p class="calculator-hint" id="calc-price-hint">Electricity tariff per kWh, in the selected currency.</p>
+          <p class="calculator-field-error" id="calc-price-error" data-error="price" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="calculator-fieldset">
+      <legend>Proposed tube and retrofit</legend>
+      <div class="calculator-field-grid">
+        <div class="calculator-field" data-field="workingW">
+          <label for="calc-working-w">New lamp working power (W)</label>
+          <input
+            id="calc-working-w"
+            data-input="workingW"
+            name="workingW"
+            type="number"
+            min="0"
+            step="0.1"
+            inputmode="decimal"
+            value={calculatorDefaults.workingW}
+            aria-describedby="calc-working-w-hint calc-working-w-error"
+          />
+          <p class="calculator-hint" id="calc-working-w-hint">Power used when the sensor detects movement.</p>
+          <p class="calculator-field-error" id="calc-working-w-error" data-error="workingW" hidden></p>
+        </div>
+        <div class="calculator-field" data-field="standbyW">
+          <label for="calc-standby-w">New lamp standby power (W)</label>
+          <input
+            id="calc-standby-w"
+            data-input="standbyW"
+            name="standbyW"
+            type="number"
+            min="0"
+            step="0.1"
+            inputmode="decimal"
+            value={calculatorDefaults.standbyW}
+            aria-describedby="calc-standby-w-hint calc-standby-w-error"
+          />
+          <p class="calculator-hint" id="calc-standby-w-hint">Power used when no movement is detected.</p>
+          <p class="calculator-field-error" id="calc-standby-w-error" data-error="standbyW" hidden></p>
+        </div>
+        <div class="calculator-field" data-field="onRatio">
+          <label for="calc-on-ratio">Sensor-on time proportion (%)</label>
+          <input
+            id="calc-on-ratio"
+            data-input="onRatio"
+            name="onRatio"
+            type="number"
+            min="0"
+            max="100"
+            step="1"
+            inputmode="decimal"
+            value={calculatorDefaults.onRatio}
+            aria-describedby="calc-on-ratio-hint calc-on-ratio-error"
+          />
+          <p class="calculator-hint" id="calc-on-ratio-hint">Share of operating hours at working power. 30% means 30% on and 70% standby.</p>
+          <p class="calculator-field-error" id="calc-on-ratio-error" data-error="onRatio" hidden></p>
+        </div>
+        <div class="calculator-field" data-field="currency">
+          <label for="calc-currency">Currency for cost outputs</label>
+          <select id="calc-currency" data-input="currency" name="currency" aria-describedby="calc-currency-hint">
+            {calculatorCurrencies.map((currency) => (
+              <option value={currency.code} selected={currency.code === calculatorDefaults.currency}>{currency.label}</option>
+            ))}
+          </select>
+          <p class="calculator-hint" id="calc-currency-hint">Applies to the electricity price and retrofit cost.</p>
+        </div>
+        <div class="calculator-field" data-field="retrofitCost">
+          <label for="calc-retrofit-cost">Total retrofit cost</label>
+          <input
+            id="calc-retrofit-cost"
+            data-input="retrofitCost"
+            name="retrofitCost"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="decimal"
+            value={calculatorDefaults.retrofitCost}
+            aria-describedby="calc-retrofit-cost-hint calc-retrofit-cost-error"
+          />
+          <p class="calculator-hint" id="calc-retrofit-cost-hint">Total project cost in the selected currency.</p>
+          <p class="calculator-field-error" id="calc-retrofit-cost-error" data-error="retrofitCost" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="calculator-actions">
+      <button type="submit" class="btn btn-primary">Calculate estimates</button>
+      <button type="reset" class="btn btn-secondary">Reset to example values</button>
+    </div>
+  </form>
+
+  <div class="calculator-results-panel">
+    <p class="home-kicker">Estimated results</p>
+    <h3>Annual operating estimate.</h3>
+    <p class="calculator-results-note">
+      Based on 365 operating days per year and the average sensor-on proportion entered.
+    </p>
+    <dl class="calculator-results-grid">
+      <div class="calculator-result">
+        <dt>Existing annual electricity use</dt>
+        <dd id="calc-existing-kwh">—</dd>
+      </div>
+      <div class="calculator-result">
+        <dt>Estimated new annual electricity use</dt>
+        <dd id="calc-new-kwh">—</dd>
+      </div>
+      <div class="calculator-result">
+        <dt>Estimated annual energy saved</dt>
+        <dd id="calc-saved-kwh">—</dd>
+      </div>
+      <div class="calculator-result calculator-result-primary">
+        <dt>Estimated annual cost saving</dt>
+        <dd id="calc-annual-saving">—</dd>
+      </div>
+      <div class="calculator-result calculator-result-primary">
+        <dt>Estimated payback period</dt>
+        <dd id="calc-payback">—</dd>
+      </div>
+    </dl>
+    <p class="calculator-status" id="calculator-status" role="status" aria-live="polite">
+      Using example values. All figures are estimates only.
+    </p>
+    <p class="calculator-disclaimer">
+      All figures are estimates only. They do not represent a quotation, guaranteed saving or product specification.
+      Actual consumption depends on site conditions, sensor settings, electricity tariffs and operating behaviour.
+    </p>
+    <details class="calculator-method">
+      <summary>How the estimate is calculated</summary>
+      <ul>
+        <li>Existing annual use = existing power (W) ÷ 1,000 × quantity × daily hours × 365.</li>
+        <li>New annual use = ((working power × sensor-on %) + (standby power × (100% − sensor-on %))) ÷ 1,000 × quantity × daily hours × 365.</li>
+        <li>Annual cost saving = (existing annual use − new annual use) × electricity price.</li>
+        <li>Payback period = retrofit cost ÷ annual cost saving. If annual cost saving is zero or negative, payback is shown as not available.</li>
+      </ul>
+      <p>Installation labour, maintenance, taxes, financing, disposal, tariff changes and demand charges are not included.</p>
+    </details>
+  </div>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#energy-calculator-form");
+
+  if (form) {
+    type FieldName = "oldW" | "quantity" | "hours" | "price" | "workingW" | "standbyW" | "onRatio" | "retrofitCost";
+    type Values = Record<FieldName, number> & { currency: string };
+
+    const fieldOrder: FieldName[] = ["oldW", "quantity", "hours", "price", "workingW", "standbyW", "onRatio", "retrofitCost"];
+    const rules: Record<FieldName, (value: number) => string | null> = {
+      oldW: (value) => (value < 0 ? "Enter a number of 0 or more." : null),
+      quantity: (value) => (!Number.isInteger(value) || value < 1 ? "Enter a whole number greater than 0." : null),
+      hours: (value) => (value < 0 || value > 24 ? "Enter hours between 0 and 24." : null),
+      price: (value) => (value < 0 ? "Enter a price of 0 or more." : null),
+      workingW: (value) => (value < 0 ? "Enter a number of 0 or more." : null),
+      standbyW: (value) => (value < 0 ? "Enter a number of 0 or more." : null),
+      onRatio: (value) => (value < 0 || value > 100 ? "Enter a percentage between 0 and 100." : null),
+      retrofitCost: (value) => (value <= 0 ? "Enter a retrofit cost greater than 0." : null),
+    };
+
+    const currencySelect = form.querySelector<HTMLSelectElement>('[data-input="currency"]');
+    const status = document.querySelector<HTMLElement>("#calculator-status");
+    const outputs = {
+      existingKwh: document.querySelector<HTMLElement>("#calc-existing-kwh"),
+      newKwh: document.querySelector<HTMLElement>("#calc-new-kwh"),
+      savedKwh: document.querySelector<HTMLElement>("#calc-saved-kwh"),
+      annualSaving: document.querySelector<HTMLElement>("#calc-annual-saving"),
+      payback: document.querySelector<HTMLElement>("#calc-payback"),
+    };
+
+    const numberFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+    const decimalFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+
+    const formatCurrency = (value: number, currency: string) => {
+      try {
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency,
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(value);
+      } catch {
+        return `${currency} ${value.toFixed(2)}`;
+      }
+    };
+
+    const setFieldError = (name: FieldName, message: string | null) => {
+      const input = form.querySelector<HTMLInputElement>(`[data-input="${name}"]`);
+      const error = form.querySelector<HTMLElement>(`[data-error="${name}"]`);
+      if (!input || !error) return;
+      if (message) {
+        input.setAttribute("aria-invalid", "true");
+        error.textContent = message;
+        error.hidden = false;
+      } else {
+        input.removeAttribute("aria-invalid");
+        error.textContent = "";
+        error.hidden = true;
+      }
+    };
+
+    const clearOutputs = () => {
+      if (outputs.existingKwh) outputs.existingKwh.textContent = "—";
+      if (outputs.newKwh) outputs.newKwh.textContent = "—";
+      if (outputs.savedKwh) outputs.savedKwh.textContent = "—";
+      if (outputs.annualSaving) outputs.annualSaving.textContent = "—";
+      if (outputs.payback) outputs.payback.textContent = "—";
+    };
+
+    const run = (options: { focusFirstInvalid?: boolean; initial?: boolean } = {}) => {
+      const values = {} as Values;
+      const invalidFields: FieldName[] = [];
+
+      for (const name of fieldOrder) {
+        const input = form.querySelector<HTMLInputElement>(`[data-input="${name}"]`);
+        if (!input) {
+          invalidFields.push(name);
+          continue;
+        }
+        const raw = input.value.trim();
+        let value: number | null = raw === "" ? null : Number(raw);
+        let message: string | null = null;
+
+        if (raw === "") {
+          message = "Enter a value.";
+        } else if (value === null || !Number.isFinite(value)) {
+          message = "Enter a valid number.";
+        } else {
+          message = rules[name](value);
+        }
+
+        if (message || value === null) {
+          setFieldError(name, message ?? "Enter a valid number.");
+          invalidFields.push(name);
+        } else {
+          setFieldError(name, null);
+          values[name] = value;
+        }
+      }
+
+      if (invalidFields.length > 0) {
+        clearOutputs();
+        if (status) status.textContent = "Please correct the highlighted inputs to calculate an estimate.";
+        if (options.focusFirstInvalid) {
+          form.querySelector<HTMLInputElement>(`[data-input="${invalidFields[0]}"]`)?.focus();
+        }
+        return;
+      }
+
+      values.currency = currencySelect?.value || "USD";
+      const oldKwh = (values.oldW / 1000) * values.quantity * values.hours * 365;
+      const onShare = values.onRatio / 100;
+      const averageNewPower = values.workingW * onShare + values.standbyW * (1 - onShare);
+      const newKwh = (averageNewPower / 1000) * values.quantity * values.hours * 365;
+      const savedKwh = oldKwh - newKwh;
+      const annualSaving = savedKwh * values.price;
+      const paybackYears = annualSaving > 0 ? values.retrofitCost / annualSaving : null;
+
+      if (outputs.existingKwh) outputs.existingKwh.textContent = `${numberFormatter.format(oldKwh)} kWh`;
+      if (outputs.newKwh) outputs.newKwh.textContent = `${numberFormatter.format(newKwh)} kWh`;
+      if (outputs.savedKwh) outputs.savedKwh.textContent = `${numberFormatter.format(savedKwh)} kWh`;
+      if (outputs.annualSaving) outputs.annualSaving.textContent = formatCurrency(annualSaving, values.currency);
+
+      if (outputs.payback) {
+        if (paybackYears === null) {
+          outputs.payback.textContent = "Not available";
+        } else if (paybackYears < 1) {
+          outputs.payback.textContent = `${decimalFormatter.format(paybackYears * 12)} months`;
+        } else {
+          outputs.payback.textContent = `${decimalFormatter.format(paybackYears)} years`;
+        }
+      }
+
+      if (status) {
+        if (paybackYears === null) {
+          status.textContent =
+            "Estimate updated. Annual cost saving is not positive at these inputs, so payback is not available.";
+        } else {
+          status.textContent = options.initial
+            ? "Using example values. All figures are estimates only."
+            : "Estimate updated. All figures are estimates only.";
+        }
+      }
+    };
+
+    let inputTimer: number | undefined;
+    form.addEventListener("input", () => {
+      window.clearTimeout(inputTimer);
+      inputTimer = window.setTimeout(() => run(), 180);
+    });
+    form.addEventListener("change", () => {
+      window.clearTimeout(inputTimer);
+      run();
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      window.clearTimeout(inputTimer);
+      run({ focusFirstInvalid: true });
+    });
+    form.addEventListener("reset", () => {
+      window.clearTimeout(inputTimer);
+      window.setTimeout(() => run({ initial: true }), 0);
+    });
+
+    run({ initial: true });
+  }
+</script>

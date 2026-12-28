@@ -1,0 +1,259 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import EnergySavingCalculator from "../../components/EnergySavingCalculator.astro";
+import PageHero from "../../components/PageHero.astro";
+import Container from "../../components/ui/Container.astro";
+import {
+  lightingApplications,
+  lightingPrincipleSteps,
+  lightingSpecs,
+} from "../../data/energy-lighting";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { serviceSchema } from "../../lib/schema";
+
+const title = "Energy-Efficient Lighting Solutions | XTDX Global";
+const description =
+  "Radar Sensor T8 LED Tubes for parking garages and commercial buildings, with an interactive energy-saving calculator and whole-life procurement support.";
+const route = "/products/energy-efficient-lighting/";
+
+const quoteChecklist = [
+  {
+    title: "Existing lighting",
+    body: "Lamp type, existing wattage, quantity, dimensions and photos of the current installation.",
+  },
+  {
+    title: "Operating pattern",
+    body: "Daily operating hours, occupancy pattern and an estimate of how often the sensor will run at working output.",
+  },
+  {
+    title: "Procurement requirement",
+    body: "Target quantity, delivery destination, required documentation and any reporting or approval needs.",
+  },
+];
+
+const schema = [
+  serviceSchema({
+    name: "Energy-Efficient Lighting Solutions — Radar Sensor T8 LED Tubes",
+    description,
+    path: route,
+  }),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[
+      { label: "Home", href: "/" },
+      { label: "Products", href: "/products/" },
+      { label: "Energy-Efficient Lighting" },
+    ]}
+    kicker="Focused product topic"
+    title="Energy-Efficient Lighting Solutions"
+    lead="Radar Sensor T8 LED Tubes for underground parking garages, commercial buildings, shopping malls, warehouses and residential complexes — assessed on whole-life running cost."
+    body="We look beyond the purchase price. Better sourcing decisions consider working power, standby power, sensor behaviour and how a lighting system performs across its full operating life. Product parameters, certifications and measured project data will be published once verified details are supplied."
+    variant="warm"
+    aside={{
+      title: "Start with the operating case",
+      body: "Tell us the existing lamp wattage, quantity and how the space is used. We will help frame the right questions for suppliers and quotations.",
+      links: [
+        { label: "Use the energy-saving calculator", href: "#energy-calculator" },
+        { label: "Founder lighting retrofit", href: "/procurement-experience/energy-efficient-parking-lighting-retrofit/" },
+        { label: "All sourcing categories", href: "/products/" },
+      ],
+    }}
+    actions={[
+      { label: "Discuss a lighting requirement", href: "/request-a-quote/" },
+      { label: "Use the calculator", href: "#energy-calculator", variant: "secondary" },
+    ]}
+  />
+
+  <section class="site-section" aria-labelledby="product-focus">
+    <Container class="lighting-focus-grid">
+      <figure class="lighting-media-slot">
+        <div class="lighting-media-frame" aria-hidden="true">
+          <span>Product imagery</span>
+          <strong>Radar Sensor T8 LED Tube</strong>
+          <p>Verified product photography and dimensional drawings will be added when supplied.</p>
+        </div>
+        <figcaption>Image space reserved for verified product photography.</figcaption>
+      </figure>
+
+      <div class="lighting-focus-copy">
+        <p class="page-kicker">Initial product focus</p>
+        <h2 id="product-focus">Radar Sensor T8 LED Tubes.</h2>
+        <p>
+          The first focused product in this category is the radar-sensor T8 LED tube, a retrofit format for long-running
+          lighting in parking garages and commercial spaces.
+        </p>
+        <p>
+          A radar sensor detects movement and switches the tube between a working output and a lower standby output.
+          The value of the purchase depends on working power, standby power, sensor-on time and how long the space
+          operates each day.
+        </p>
+        <blockquote class="lighting-principle">
+          <p>We look beyond the purchase price.</p>
+          <footer>Better sourcing decisions, with long-term value in mind.</footer>
+        </blockquote>
+        <a class="text-link" href="#energy-calculator">Estimate the annual operating case</a>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="lighting-parameters">
+    <Container class="lighting-detail-grid">
+      <div>
+        <p class="page-kicker">Technical parameters</p>
+        <h2 id="lighting-parameters">The details buyers need before comparing.</h2>
+        <p class="lighting-section-intro">
+          The fields below are reserved for verified product data. Values and certification documents will be published
+          only after the client supplies them.
+        </p>
+        <dl class="lighting-spec-list">
+          {lightingSpecs.map((spec) => (
+            <div>
+              <dt>{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div>
+        <p class="page-kicker">Working principle</p>
+        <h2>How radar-sensor control works.</h2>
+        <p class="lighting-section-intro">
+          Radar-sensor T8 tubes combine an LED tube with a motion sensor and dimming control. The exact sensing range,
+          hold time and dimming level depend on the supplied product.
+        </p>
+        <ol class="lighting-principle-steps">
+          {lightingPrincipleSteps.map((step) => (
+            <li>
+              <span>{step.step}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="lighting-section-note">
+          No specific sensing or dimming value is published until the product specification is confirmed.
+        </p>
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="lighting-applications">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Applications</p>
+          <h2 id="lighting-applications">Where sensor-controlled lighting fits.</h2>
+        </div>
+        <p class="site-section-intro">
+          The initial product focus targets environments with long operating hours and changing occupancy, where the
+          working and standby power levels both matter.
+        </p>
+      </div>
+      <div class="lighting-application-grid">
+        {lightingApplications.map((application, index) => (
+          <article class="lighting-application-card">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{application.title}</h3>
+            <p>{application.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="lighting-case">
+    <Container class="lighting-case-grid">
+      <div>
+        <p class="page-kicker">Founder application experience</p>
+        <h2 id="lighting-case">Energy-Efficient Parking Lighting Retrofit.</h2>
+        <p class="lighting-section-intro">
+          In a previous in-house role in China, Amanda Hou procured 300 radar-sensor T8 LED tubes for a two-level
+          underground car park.
+        </p>
+        <p>
+          The project is part of her past commercial property procurement experience — not an XTDX Global completed
+          international trade order or client case study. It is included here because it shows the operational question
+          behind the product: working power, standby power and sensor behaviour over long operating hours.
+        </p>
+        <p>
+          Measured savings and payback data are pending. No verified saving percentage is published until measured
+          baseline and post-retrofit data are available.
+        </p>
+        <div class="lighting-case-actions">
+          <a class="text-link" href="/procurement-experience/energy-efficient-parking-lighting-retrofit/">Read the founder project</a>
+          <a class="text-link" href="/procurement-experience/">View all procurement experience</a>
+        </div>
+      </div>
+      <aside class="lighting-case-panel" aria-label="Founder lighting retrofit facts">
+        <p class="home-kicker">Project scope</p>
+        <dl>
+          <div><dt>Location type</dt><dd>Underground car park</dd></div>
+          <div><dt>Levels</dt><dd>Two underground levels</dd></div>
+          <div><dt>Procurement</dt><dd>300 radar-sensor T8 LED tubes</dd></div>
+          <div><dt>Control</dt><dd>Sensor-controlled dimming</dd></div>
+          <div><dt>Savings evidence</dt><dd>Measured data pending</dd></div>
+        </dl>
+        <p class="lighting-case-note">Founder's past in-house procurement in China. Not an international trade order.</p>
+      </aside>
+    </Container>
+  </section>
+
+  <section class="site-section" id="energy-calculator" aria-labelledby="calculator-title">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Energy-saving calculator</p>
+          <h2 id="calculator-title">Estimate the annual operating case.</h2>
+        </div>
+        <p class="site-section-intro">
+          Compare annual electricity use, estimated cost savings and simple payback. All figures are estimates only —
+          replace the example values with your own site data and supplier information.
+        </p>
+      </div>
+      <EnergySavingCalculator />
+      <p class="lighting-measure-note">
+        A calculator is a starting point, not a verification. Once supplier specifications and site data are confirmed,
+        we can help check the inputs and compare quotations on the same assumptions.
+      </p>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="lighting-inquiry">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">What helps us quote</p>
+          <h2 id="lighting-inquiry">Start with what is already known.</h2>
+        </div>
+        <p class="site-section-intro">
+          A photo, existing lamp details or a partial schedule is enough to begin. We will confirm what is clear and ask
+          only for the details needed before a meaningful comparison.
+        </p>
+      </div>
+      <div class="grid-3" style="margin-top: 2.4rem;">
+        {quoteChecklist.map((item, index) => (
+          <article class="step-item" style="border-top: 0;">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Lighting requirement"
+    title="Compare the operating case, not just the unit price."
+    body="Send the existing lamp details, quantity, operating pattern and any product documentation you have. We will help confirm the questions to put to suppliers."
+    primaryLabel="Discuss a lighting requirement"
+    secondaryLabel="View procurement experience"
+    secondaryHref="/procurement-experience/"
+  />
+</BaseLayout>

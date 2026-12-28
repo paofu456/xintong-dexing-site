@@ -145,11 +145,14 @@ const schema = [
     kicker="Project scenarios"
     title="How sourcing projects take shape."
     lead="Every buying list has its own constraints. These scenarios show how we structure the work when a project spans several categories or suppliers."
-    body="These scenarios illustrate how we structure typical sourcing projects. They are not completed client case studies. We publish client case studies only with permission and verified details."
+    body="These four scenarios illustrate how we structure typical sourcing projects. They are not completed client case studies. For Amanda Hou's real in-house procurement projects in China, visit Procurement Experience."
     variant="warm"
     aside={{
       title: "On this page",
-      links: scenarios.map((scenario) => ({ label: scenario.title, href: `#${scenario.id}` })),
+      links: [
+        ...scenarios.map((scenario) => ({ label: scenario.title, href: `#${scenario.id}` })),
+        { label: "Founder procurement experience", href: "/procurement-experience/" },
+      ],
     }}
     actions={[{ label: "Discuss a similar requirement", href: "/request-a-quote/" }]}
   />

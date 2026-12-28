@@ -10,7 +10,7 @@ export const siteConfig = {
     { label: "Industries", href: "/industries/" },
     { label: "Products", href: "/products/" },
     { label: "How It Works", href: "/how-it-works/" },
-    { label: "Project Scenarios", href: "/project-scenarios/" },
+    { label: "Experience", href: "/procurement-experience/" },
     { label: "Insights", href: "/insights/" },
     { label: "About", href: "/about/" },
   ],

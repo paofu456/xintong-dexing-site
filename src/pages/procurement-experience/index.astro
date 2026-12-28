@@ -1,0 +1,149 @@
+---
+import CtaBand from "../../components/CtaBand.astro";
+import ExperienceCard from "../../components/ExperienceCard.astro";
+import PageHero from "../../components/PageHero.astro";
+import Container from "../../components/ui/Container.astro";
+import { procurementExperienceBoundary, procurementExperiences } from "../../data/procurement-experience";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { absoluteUrl } from "../../lib/schema";
+
+const title = "Procurement Experience | XTDX Global";
+const description =
+  "Founder Amanda Hou's past in-house procurement projects in China: parking management automation, smart metering and energy-efficient parking lighting.";
+
+const capabilities = [
+  {
+    title: "Whole-life cost",
+    body: "Purchase price is only one part of the buying case. Running hours, energy use, maintenance and service life shape the full cost of ownership.",
+  },
+  {
+    title: "Operational efficiency",
+    body: "The right system should make daily operations easier for property teams and end users, not only satisfy a specification sheet.",
+  },
+  {
+    title: "Procurement decisions",
+    body: "Comparing suppliers on the same scope, questioning assumptions and keeping trade-offs visible is how better sourcing decisions are made.",
+  },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Procurement experience",
+    description,
+    url: absoluteUrl("/procurement-experience/"),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: procurementExperiences.map((experience, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: experience.title,
+        url: absoluteUrl(`/procurement-experience/${experience.slug}/`),
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <PageHero
+    breadcrumbs={[{ label: "Home", href: "/" }, { label: "Procurement Experience" }]}
+    kicker="Founder procurement experience"
+    title="Procurement experience from real projects."
+    lead="Before founding XTDX Global, Amanda Hou handled in-house procurement for commercial property operations in China. These three projects show the systems, hardware and operating-cost decisions behind her buying approach."
+    body={procurementExperienceBoundary}
+    variant="warm"
+    aside={{
+      title: "Three founder projects",
+      body: "Each project page records the context, scope, decision points and space reserved for verified site photographs, video and data.",
+      links: procurementExperiences.map((experience) => ({
+        label: experience.title,
+        href: `/procurement-experience/${experience.slug}/`,
+      })),
+    }}
+    actions={[
+      { label: "Discuss a similar requirement", href: "/request-a-quote/" },
+      { label: "View illustrative scenarios", href: "/project-scenarios/", variant: "secondary" },
+    ]}
+  />
+
+  <section class="site-section" aria-labelledby="experience-projects">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">Real procurement projects</p>
+          <h2 id="experience-projects">Three projects, three operating decisions.</h2>
+        </div>
+        <p class="site-section-intro">
+          Each project involved more than choosing a product. The buying decision connected a system, its hardware,
+          the people using it and the long-term cost of running it.
+        </p>
+      </div>
+      <div class="experience-card-grid experience-card-grid-page">
+        {procurementExperiences.map((experience) => <ExperienceCard experience={experience} />)}
+      </div>
+      <p class="experience-page-note">
+        These are Amanda Hou's past in-house procurement projects in China. They are not XTDX Global's completed
+        international trade orders or client case studies. Prices, supplier names and unverified savings figures are
+        not published.
+      </p>
+    </Container>
+  </section>
+
+  <section class="site-section site-section-warm" aria-labelledby="experience-capabilities">
+    <Container>
+      <div class="site-section-heading site-section-heading--stack">
+        <div>
+          <p class="page-kicker">How this shapes our work</p>
+          <h2 id="experience-capabilities">Better sourcing decisions, with long-term value in mind.</h2>
+        </div>
+        <p class="site-section-intro">
+          These projects reflect a simple principle: we look beyond the purchase price. The same thinking now
+          guides how XTDX Global evaluates suppliers, compares quotations and frames procurement decisions for overseas
+          buyers.
+        </p>
+      </div>
+      <div class="grid-3" style="margin-top: 2.4rem;">
+        {capabilities.map((capability, index) => (
+          <article class="step-item" style="border-top: 0;">
+            <p class="step-number">{String(index + 1).padStart(2, "0")}</p>
+            <h3>{capability.title}</h3>
+            <p>{capability.body}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="site-section" aria-labelledby="experience-and-scenarios">
+    <Container class="split">
+      <div>
+        <p class="page-kicker">Founder experience and illustrative scenarios</p>
+        <h2 class="home-section-title" id="experience-and-scenarios" style="margin-top: .65rem;">Different in kind. Both useful.</h2>
+      </div>
+      <div class="article-prose">
+        <p>
+          The projects on this page are real in-house procurement work completed by Amanda Hou in China. They are
+          distinct from XTDX Global's international trade orders and from the four illustrative project scenarios used
+          to explain how we structure a sourcing brief.
+        </p>
+        <p>
+          The illustrative scenarios remain available on the Project Scenarios page. They show how a buying list,
+          supplier comparison, sampling plan and follow-up are organised — without presenting them as completed client
+          cases.
+        </p>
+        <p><a href="/project-scenarios/">View the four illustrative project scenarios</a></p>
+      </div>
+    </Container>
+  </section>
+
+  <CtaBand
+    kicker="Procurement that looks beyond price"
+    title="Have a requirement shaped by whole-life cost?"
+    body="Send the specification, operating conditions or existing equipment details you have. We will help frame the right questions and compare the options on a consistent basis."
+    primaryLabel="Discuss your requirement"
+    secondaryLabel="Explore our services"
+    secondaryHref="/services/"
+  />
+</BaseLayout>
